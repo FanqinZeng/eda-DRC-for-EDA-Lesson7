@@ -202,6 +202,18 @@ function limits(v,o,chip){
   return [Math.max(chip[lo],v[hi]+1-w),Math.min(chip[hi]-w,v[lo]-1)];
  });
 }
+// Y denotes a possible bottom of C, independent of the student's actual C.
+// This deck's fixed heights make the two vertical bounds meet exactly.
+function heightSteps(v,c){
+ const top=v.y1+1,bottom=v.y0-1,h=c.y1-c.y0;
+ return [
+  {id:'pad',text:['通孔高两格，上下各加一格，虚框高四格。','The via is two units tall. Add one above and one below to get four. ']},
+  {id:'metal',text:['紫色金属也高四格。设它的底边坐标为 Y。','Purple is also four units tall. Call its bottom Y. ']},
+  {id:'lower',text:['要盖住虚框下沿，Y 不能高于 '+bottom+'。','To cover the lower edge, Y must be at most '+bottom+'. ']},
+  {id:'upper',text:['顶边至少要到 '+top+'。减去高度 '+h+'，Y 不能低于 '+(top-h)+'。','The top must reach '+top+'. Subtract '+h+' for the height. Y must be at least '+(top-h)+'. ']},
+  {id:'only',text:['所以底边只能放在 '+bottom+'。左右还得另查。','So the bottom has to be at '+bottom+'. Check left and right separately.']}
+ ];
+}
 // Keep the solid board at the student's last edit. A trial changes only C,
 // using the closest allowed coordinate on each axis. If C already passes,
 // move it out by one vertical unit to exhibit a zero margin.
@@ -579,7 +591,8 @@ export function cues(s){
  add('room','能反推可行位置吗？','Where can C go?',[
   '现在固定通孔，反过来找紫色金属能放的位置。把通孔四周各扩一格，得到多大的方框？',
   'Hold the via fixed and work backwards. Extend the via by one unit on every side. How large is the new box?'],1800);
- add('height','上下能移动多少？','Vertical freedom',[
+ if(state.edited)narrated('height','上下能移动多少？','Vertical freedom',heightSteps(v,purple));
+ else add('height','上下能移动多少？','Vertical freedom',[
   '两格加上下各一格，扩成四格高。紫色金属正好也是四格高，所以它的底边只能放在 '+ry[0]+'。',
   'Two plus one above and one below gives a height of four. Purple is exactly four units tall, so its bottom must sit at '+ry[0]+'.']);
  add('range','左右能移动多少？','Horizontal freedom',[
@@ -658,6 +671,17 @@ function spokenFrame(beats,t,L,fact,beat){
  const step=at>=0?at:Math.min(beats.length-1,cuts.findLastIndex(x=>x<=t));
  return {step,id:beats[step].id,p:clamp((t-cuts[step])/(cuts[step+1]-cuts[step]),0,1)};
 }
+function heightFrame(view,t,L,fact){
+ if(view.edited)return spokenFrame(heightSteps(find(view,'V'),find(view,'C')),t,L,fact);
+ // The existing single takes in both languages pause around .38 and .67.
+ // Show both inequalities before substituting the unique bottom coordinate.
+ const cuts=[0,.39,.57,.69,.84,1],ids=['pad','metal','lower','upper','only'];
+ const step=Math.min(4,cuts.findLastIndex(u=>u<=t));
+ return {id:ids[step],step,p:(t-cuts[step])/(cuts[step+1]-cuts[step])};
+}
+function heightPad(focus){
+ return focus.step?1:ease((focus.p-.12)/.46);
+}
 function crossFrame(view,res,t,L,fact,beat){
  const f=spokenFrame(crossBeats(view,res),t,L,fact,beat);
  const {step}=f;
@@ -700,8 +724,8 @@ function fitMeasure(view,focus){
 }
 // Leave both the actual and the trial plate visible at opposite ends of
 // the board. Keep a single legend position through the entire trial.
-function fitTagY(view){
- const c=find(view,'C'),trial=trialPlate(view);
+function fitTagY(view,trial=trialPlate(view)){
+ const c=find(view,'C');
  const [a,b]=[[Y(c.y1)-3,Y(c.y0)+3],[Y(trial.y1)-22,Y(trial.y0)+22]].sort((a,b)=>a[0]-b[0]);
  const gaps=[[23,a[0]],[a[1],b[0]],[Math.max(a[1],b[1]),337]];
  const [top,bottom]=gaps.find(([u,v])=>v-u>=50)??gaps.sort((u,v)=>v[1]-v[0]-u[1]+u[0])[0];
@@ -905,7 +929,19 @@ function guide(view,res,id,t,focus){
   }
  }else if(['height','range'].includes(id)){
   const [rx,ry]=limits(v,c,view.chip);
-  if(id==='height')svg+=ruler(X(v.x1+1),Y(ry[0]),X(v.x1+1),Y(ry[0]+4),aqua,ease(t*2));
+  if(id==='height'){
+   const pad=heightPad(focus),x=X(v.x1+1);
+   const low=Y(v.y0-pad),high=Y(v.y1+pad);
+   svg+=ruler(x,Y(v.y0),x,Y(v.y1),gold);
+   if(pad)svg+=ruler(x,Y(v.y0),x,low,aqua)+ruler(x,Y(v.y1),x,high,aqua);
+   if(focus.step>=1)svg+=ruler(X(c.x1),Y(c.y0),X(c.x1),Y(c.y1),violet,focus.step===1?ease(focus.p*1.7):1);
+   // Highlight the required edges, never teleport the live metal to a solution.
+   for(const [y,k] of [[low,2],[high,3]]){
+    if(focus.step<k)continue;
+    const p=focus.step===k?ease(focus.p*2):1;
+    svg+=ruler(x,y,x-80*p,y,focus.step===k?white:aqua);
+   }
+  }
   else{
    svg+=ruler(X(rx[0]),Y(ry[0]),X(rx[1]),Y(ry[0]),aqua,ease(t*2));
    svg+=pin(X(c.x0),Y(c.y0),6,res.enclosure[1].fail?bad:gold);
@@ -926,12 +962,12 @@ function left(view,s,id,t,L,result,focus){
  }
  const showC=s.edited||!['via','coords'].includes(id),full=showC;
  const a=find(view,'A'),c=find(view,'C'),v=find(view,'V'),m1=['via','coords','loop','candidates','sidesX','sidesY','margin','weakest','width','gap'].includes(id);
- const tags=id!=='fit'&&id!=='fitPredict'&&(id!=='zero'||view.edited);
+ const tags=id!=='fit'&&id!=='fitPredict'&&id!=='height'&&(id!=='zero'||view.edited);
  svg+=metal(a,m1,1,tags);
  if(full)svg+=metal(find(view,'B'),false,1,tags)+metal(find(view,'D'),false,1,tags);
  if(showC)svg+=metal(c,!m1,id==='second'&&!s.edited?.18+.82*ease(3*t):1,tags);
  if(['via','margin','inside','verdict','room','range','height','bounds'].includes(id)||id==='zero'&&view.edited){
-  const pad=20*ease(.16+t*2.3);
+  const pad=20*(id==='height'?heightPad(focus):ease(.16+t*2.3));
   svg+=rect(X(v.x0)-pad,Y(v.y1)-pad,40+2*pad,40+2*pad,'none','stroke="'+gold+'" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"');
  }
  const isMetric=['touch','partial','inside','second','boolean'].includes(id);
@@ -954,7 +990,8 @@ function left(view,s,id,t,L,result,focus){
  svg+=metal(v,true,1,showTag)+guide(view,result,id,t,focus);
  const calc=snap(view),v1=find(calc,'V');
  // Keep an edited via accessible even when it moves into the legend area.
- const tagY=(id==='fit'||id==='fitPredict')&&view.edited?fitTagY(calc):v.y1>13?279:30;
+ const tagY=id==='height'?fitTagY(calc,{y0:v1.y0-1,y1:v1.y1+1}):
+  (id==='fit'||id==='fitPredict')&&view.edited?fitTagY(calc):v.y1>13?279:30;
  let cap=rect(44,tagY,175,35,'#0b2230')+txt(131,tagY+17,'V  ('+v1.x0+', '+v1.y0+')',gold,19);
  if(showC)cap+=rect(228,tagY,175,35,'#0b2230')+txt(316,tagY+17,'C  ('+find(calc,'C').x0+', '+find(calc,'C').y0+')',violet,19);
  svg+=group(cap,'pointer-events="none"');
@@ -1322,16 +1359,32 @@ function panel(view,res,id,t,L,source,fact,focus){
   svg+=rect(691-pad,160-pad,106+pad*2,106+pad*2,'none','stroke="'+violet+'" stroke-width="3" stroke-dasharray="7 4"');
   svg+=mid(367,T('四边各加 1 格 · ? × ?','Add 1 on each side · ? × ?'),violet,21);
  }else if(id==='height'){
-  svg+=title(T('反推底边坐标','Solve for the bottom'));
-  svg+=mid(98,T('所需高度','Required height')+'    1 + 2 + 1 = 4',gold,20);
-  const actual=m.y1-m.y0;
-  for(const [i,n] of [4,actual].entries()){
-   const x=630+150*i,col=i?violet:gold;
-   svg+=rect(x,134,80,140,'#102d40');
-   const h=35*n*ease(t*3-i*.82);
-   svg+=rect(x,274-h,80,h,col)+txt(x+40,301,(i?m.id:T('虚框','Box'))+'   '+n,col,19);
+  const {step,p}=focus,pad=heightPad(focus),h=m.y1-m.y0,top=v.y1+1,bottom=v.y0-1;
+  svg+=title(T('反推 C 的底边 Y','Solve for C’s bottom Y'));
+  let target=rect(613,112,103,58,gold)+txt(664,141,T('V 高 2','V · 2'),ink,21);
+  for(const [y,edge,val] of [[112-30*pad,82,top],[172,202,bottom]]){
+   target+=rect(613,y,103,30*pad,aqua,'',3);
+   if(pad===1){
+    target+=txt(664,y+15,'+ 1',ink,18);
+    svg+=txt(603,edge,'y='+val,aqua,18,'end');
+   }
   }
-  svg+=chip(372,'Y = '+v.y0+' − 1 = '+(v.y0-1),aqua);
+  if(pad===1)target+=txt(760,141,T('高 4','H = 4'),gold,20);
+  svg+=step===0?spoken(target):target;
+  const fill=step===0?0:step===1?ease(p*1.7):1;
+  let metal=rect(805,82,98,120,'#102d40')+rect(805,202-120*fill,98,120*fill,violet);
+  if(step)metal+=rect(809,124,90,34,'#102d40')+txt(854,141,T('C 高 ','C · ')+h,violet,21);
+  else if(!step)metal+=txt(854,141,'C   ?',violet,21);
+  svg+=step===1?spoken(metal):metal;
+  for(const [n,y] of [[2,202],[3,82]]){
+   if(step>=n)svg+=line(716,y,805,y,step===n?white:aqua,3,'stroke-dasharray="6 4"');
+   const eq=n===2?'Y ≤ '+v.y0+' − 1 = '+bottom:'Y + '+h+' ≥ '+top+'    ⇒    Y ≥ '+(top-h);
+   const item=row(n===2?248:300,n===2?T('下沿','Bottom'):T('上沿','Top'),
+    step<n?'?':eq,step<n?soft:step===n?white:aqua,step===n);
+   svg+=step===n?spoken(item):item;
+  }
+  svg+=step===4?spoken(chip(372,'Y = '+v.y0+' − 1 = '+bottom,aqua)):
+   key(372,T('上下都能盖住，Y 是多少？','Which Y covers both edges?'));
  }else if(id==='range'){
   const [rx]=limits(v,m,view.chip);
   svg+=title(T('反推横向范围','Legal horizontal range'));
@@ -1605,6 +1658,7 @@ export function scene(s,id,t,L=0,fact=null,beat=null){
   fact=item.facts.find(f=>(offset-=f[lang].length)<0)?.id;
  }
  const focus=id==='report'?spokenFrame(tallyBeats(calc,res),t,L,fact,take):
+  id==='height'?heightFrame(calc,t,L,fact):
   id==='inside'||id==='fit'?spokenFrame(coverBeats(calc,id),t,L,fact,take):
   id==='slide'?spokenFrame(trialLines,t,L,fact,take):
   id==='return'?spokenFrame(s.edited?layerTrial(calc).lines:checkLines,t,L,fact,take):
