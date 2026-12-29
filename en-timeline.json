@@ -1,0 +1,1433 @@
+{
+  "sampleRate": 24000,
+  "fps": 24,
+  "samples": 7748590,
+  "durationSeconds": 322.85791666666665,
+  "frameCount": 7749,
+  "chapters": [
+    {
+      "title": "Start with a via",
+      "sceneId": "via",
+      "startMs": 0,
+      "firstFrame": 0
+    },
+    {
+      "title": "Read the coordinates",
+      "sceneId": "coords",
+      "startMs": 4344,
+      "firstFrame": 104
+    },
+    {
+      "title": "Sort the eight rules",
+      "sceneId": "deck",
+      "startMs": 12092,
+      "firstFrame": 290
+    },
+    {
+      "title": "Which rules cross layers?",
+      "sceneId": "guess",
+      "startMs": 19392,
+      "firstFrame": 465
+    },
+    {
+      "title": "Cross-layer rules",
+      "sceneId": "cross",
+      "startMs": 26024,
+      "firstFrame": 625
+    },
+    {
+      "title": "Read the layer fields",
+      "sceneId": "fields",
+      "startMs": 46814,
+      "firstFrame": 1124
+    },
+    {
+      "title": "Find a container first",
+      "sceneId": "loop",
+      "startMs": 50828,
+      "firstFrame": 1220
+    },
+    {
+      "title": "Three candidates",
+      "sceneId": "candidates",
+      "startMs": 56627,
+      "firstFrame": 1359
+    },
+    {
+      "title": "Left and right",
+      "sceneId": "sidesX",
+      "startMs": 62304,
+      "firstFrame": 1495
+    },
+    {
+      "title": "Bottom and top",
+      "sceneId": "sidesY",
+      "startMs": 69008,
+      "firstFrame": 1656
+    },
+    {
+      "title": "Four margins",
+      "sceneId": "margin",
+      "startMs": 73725,
+      "firstFrame": 1769
+    },
+    {
+      "title": "Why the minimum?",
+      "sceneId": "weakest",
+      "startMs": 78508,
+      "firstFrame": 1884
+    },
+    {
+      "title": "Check the next layer",
+      "sceneId": "second",
+      "startMs": 83443,
+      "firstFrame": 2003
+    },
+    {
+      "title": "Which rules fire?",
+      "sceneId": "fires",
+      "startMs": 88586,
+      "firstFrame": 2126
+    },
+    {
+      "title": "The Boolean condition",
+      "sceneId": "mask",
+      "startMs": 94925,
+      "firstFrame": 2278
+    },
+    {
+      "title": "Horizontal overlap",
+      "sceneId": "spanX",
+      "startMs": 101981,
+      "firstFrame": 2448
+    },
+    {
+      "title": "Vertical overlap",
+      "sceneId": "spanY",
+      "startMs": 107930,
+      "firstFrame": 2590
+    },
+    {
+      "title": "The shared area",
+      "sceneId": "product",
+      "startMs": 115189,
+      "firstFrame": 2765
+    },
+    {
+      "title": "Boolean overlap",
+      "sceneId": "boolean",
+      "startMs": 121884,
+      "firstFrame": 2925
+    },
+    {
+      "title": "One of four cases",
+      "sceneId": "truth",
+      "startMs": 127989,
+      "firstFrame": 3072
+    },
+    {
+      "title": "Keep the outputs apart",
+      "sceneId": "separate",
+      "startMs": 136515,
+      "firstFrame": 3276
+    },
+    {
+      "title": "A width violation",
+      "sceneId": "width",
+      "startMs": 146156,
+      "firstFrame": 3508
+    },
+    {
+      "title": "A spacing violation",
+      "sceneId": "gap",
+      "startMs": 150933,
+      "firstFrame": 3622
+    },
+    {
+      "title": "Trace every violation",
+      "sceneId": "report",
+      "startMs": 158903,
+      "firstFrame": 3814
+    },
+    {
+      "title": "Touching edges",
+      "sceneId": "touch",
+      "startMs": 173084,
+      "firstFrame": 4154
+    },
+    {
+      "title": "Predict the next step",
+      "sceneId": "bet",
+      "startMs": 179446,
+      "firstFrame": 4307
+    },
+    {
+      "title": "Partial overlap",
+      "sceneId": "partial",
+      "startMs": 189030,
+      "firstFrame": 4537
+    },
+    {
+      "title": "Count squares or errors?",
+      "sceneId": "symptom",
+      "startMs": 196072,
+      "firstFrame": 4706
+    },
+    {
+      "title": "Exposed or flush?",
+      "sceneId": "inside",
+      "startMs": 217540,
+      "firstFrame": 5221
+    },
+    {
+      "title": "The average misleads",
+      "sceneId": "zero",
+      "startMs": 229768,
+      "firstFrame": 5514
+    },
+    {
+      "title": "Same covered area",
+      "sceneId": "fit",
+      "startMs": 234559,
+      "firstFrame": 5629
+    },
+    {
+      "title": "Where can C go?",
+      "sceneId": "room",
+      "startMs": 245414,
+      "firstFrame": 5890
+    },
+    {
+      "title": "Vertical freedom",
+      "sceneId": "height",
+      "startMs": 253866,
+      "firstFrame": 6093
+    },
+    {
+      "title": "Horizontal freedom",
+      "sceneId": "range",
+      "startMs": 261597,
+      "firstFrame": 6278
+    },
+    {
+      "title": "Which layer would fail?",
+      "sceneId": "slide",
+      "startMs": 269262,
+      "firstFrame": 6462
+    },
+    {
+      "title": "Check along the way",
+      "sceneId": "return",
+      "startMs": 278945,
+      "firstFrame": 6695
+    },
+    {
+      "title": "Lab 1 · Half coverage",
+      "sceneId": "transfer",
+      "startMs": 293593,
+      "firstFrame": 7046
+    },
+    {
+      "title": "Lab 2 · Check both layers",
+      "sceneId": "bounds",
+      "startMs": 304665,
+      "firstFrame": 7312
+    },
+    {
+      "title": "What changed?",
+      "sceneId": "verdict",
+      "startMs": 314489,
+      "firstFrame": 7548
+    }
+  ],
+  "cues": [
+    {
+      "cueId": "via",
+      "sceneId": "via",
+      "eventIds": [],
+      "startSample": 0,
+      "speechSamples": 94183,
+      "stopSample": 104263,
+      "firstFrame": 0,
+      "stopFrame": 104,
+      "caption": "The gold square is a via. Is touching one metal enough to reach the other?"
+    },
+    {
+      "cueId": "coords",
+      "sceneId": "coords",
+      "eventIds": [],
+      "startSample": 104263,
+      "speechSamples": 175858,
+      "stopSample": 290201,
+      "firstFrame": 104,
+      "stopFrame": 290,
+      "caption": "Look down on the via. Its lower left corner is at 5, 3. Move two units right and two up to reach the opposite corner."
+    },
+    {
+      "cueId": "deck",
+      "sceneId": "deck",
+      "eventIds": [],
+      "startSample": 290201,
+      "speechSamples": 164912,
+      "stopSample": 465409,
+      "firstFrame": 290,
+      "stopFrame": 465,
+      "caption": "Of eight rules, three check width and two check spacing. Comparing shapes on one layer is still a single-layer check."
+    },
+    {
+      "cueId": "guess",
+      "sceneId": "guess",
+      "eventIds": [],
+      "startSample": 465409,
+      "speechSamples": 108774,
+      "stopSample": 624583,
+      "firstFrame": 465,
+      "stopFrame": 625,
+      "caption": "All four rules mention vias. Which ones actually need to look at another layer?"
+    },
+    {
+      "cueId": "cross",
+      "sceneId": "cross",
+      "eventIds": [],
+      "startSample": 624583,
+      "speechSamples": 488995,
+      "stopSample": 1123538,
+      "firstFrame": 625,
+      "stopFrame": 1124,
+      "caption": "Count the dots. Via width reads just one layer. Enclosure reads two layers. Metal one encloses the via. Switch to metal two. Enclosure fails. The Boolean rule reads all three layers. Only metal one overlaps the via, so it matches. Three rules cross layers. One enclosure fails. Record the Boolean hit separately.",
+      "recordedParts": [
+        {
+          "id": "width",
+          "caption": "Count the dots. Via width reads just one layer. ",
+          "offset": 0,
+          "speechSamples": 73820
+        },
+        {
+          "id": "first",
+          "caption": "Enclosure reads two layers. Metal one encloses the via. ",
+          "offset": 73820,
+          "speechSamples": 89329
+        },
+        {
+          "id": "second",
+          "caption": "Switch to metal two. Enclosure fails. ",
+          "offset": 163149,
+          "speechSamples": 67401
+        },
+        {
+          "id": "boolean",
+          "caption": "The Boolean rule reads all three layers. Only metal one overlaps the via, so it matches. ",
+          "offset": 230550,
+          "speechSamples": 131397
+        },
+        {
+          "id": "total",
+          "caption": "Three rules cross layers. One enclosure fails. Record the Boolean hit separately.",
+          "offset": 361947,
+          "speechSamples": 127048
+        }
+      ],
+      "recordedStarts": {
+        "width": 0,
+        "first": 73820,
+        "second": 163149,
+        "boolean": 230550,
+        "total": 361947
+      },
+      "phrases": [
+        {
+          "id": "width",
+          "text": [
+            "数一数亮点。通孔宽度只读一层。",
+            "Count the dots. Via width reads just one layer. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.1744499606172013,
+            0.14794921385696105
+          ]
+        },
+        {
+          "id": "first",
+          "text": [
+            "包围要读两层。第一层金属包得住。",
+            "Enclosure reads two layers. Metal one encloses the via. "
+          ],
+          "at": [
+            0.1744499606172013,
+            0.14794921385696105
+          ],
+          "firstFrame": 83,
+          "until": [
+            0.350726522889536,
+            0.3269813911074145
+          ]
+        },
+        {
+          "id": "second",
+          "text": [
+            "换成第二层金属，包围失败。",
+            "Switch to metal two. Enclosure fails. "
+          ],
+          "at": [
+            0.350726522889536,
+            0.3269813911074145
+          ],
+          "firstFrame": 166,
+          "until": [
+            0.5113555495959303,
+            0.46206571734925994
+          ]
+        },
+        {
+          "id": "boolean",
+          "text": [
+            "布尔规则读三层。只和第一层重叠，命中。",
+            "The Boolean rule reads all three layers. Only metal one overlaps the via, so it matches. "
+          ],
+          "at": [
+            0.5113555495959303,
+            0.46206571734925994
+          ],
+          "firstFrame": 242,
+          "until": [
+            0.729257512823166,
+            0.725410107123889
+          ]
+        },
+        {
+          "id": "total",
+          "text": [
+            "三条跨层规则，包围违规一条。布尔命中另记。",
+            "Three rules cross layers. One enclosure fails. Record the Boolean hit separately."
+          ],
+          "at": [
+            0.729257512823166,
+            0.725410107123889
+          ],
+          "firstFrame": 346,
+          "until": [
+            0.9789676849882908,
+            0.9800382800052109
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9789676849882908,
+        0.9800382800052109
+      ],
+      "captionStopFrame": 464
+    },
+    {
+      "cueId": "fields",
+      "sceneId": "fields",
+      "eventIds": [],
+      "startSample": 1123538,
+      "speechSamples": 86248,
+      "stopSample": 1219866,
+      "firstFrame": 1124,
+      "stopFrame": 1220,
+      "caption": "Both rules enclose a via. Test each outer metal separately."
+    },
+    {
+      "cueId": "loop",
+      "sceneId": "loop",
+      "eventIds": [],
+      "startSample": 1219866,
+      "speechSamples": 129109,
+      "stopSample": 1359055,
+      "firstFrame": 1220,
+      "stopFrame": 1359,
+      "caption": "Try one metal shape at a time. If it contains the whole via, measure all four margins."
+    },
+    {
+      "cueId": "candidates",
+      "sceneId": "candidates",
+      "eventIds": [],
+      "startSample": 1359055,
+      "speechSamples": 126163,
+      "stopSample": 1495298,
+      "firstFrame": 1359,
+      "stopFrame": 1495,
+      "caption": "Metal one has three candidates. A contains the via. Now test that shape’s margins."
+    },
+    {
+      "cueId": "sidesX",
+      "sceneId": "sidesX",
+      "eventIds": [],
+      "startSample": 1495298,
+      "speechSamples": 150804,
+      "stopSample": 1656182,
+      "firstFrame": 1495,
+      "stopFrame": 1656,
+      "caption": "Subtract the outer left edge from the via’s left edge to get 3. Reverse the subtraction on the right to get 3."
+    },
+    {
+      "cueId": "sidesY",
+      "sceneId": "sidesY",
+      "eventIds": [],
+      "startSample": 1656182,
+      "speechSamples": 103137,
+      "stopSample": 1769399,
+      "firstFrame": 1656,
+      "stopFrame": 1769,
+      "caption": "The bottom margin is 1 and the top margin is 1. Each must reach one."
+    },
+    {
+      "cueId": "margin",
+      "sceneId": "margin",
+      "eventIds": [],
+      "startSample": 1769399,
+      "speechSamples": 104701,
+      "stopSample": 1884180,
+      "firstFrame": 1769,
+      "stopFrame": 1884,
+      "caption": "The smallest of the four margins is exactly one. Metal one passes."
+    },
+    {
+      "cueId": "weakest",
+      "sceneId": "weakest",
+      "eventIds": [],
+      "startSample": 1884180,
+      "speechSamples": 108382,
+      "stopSample": 2002642,
+      "firstFrame": 1884,
+      "stopFrame": 2003,
+      "caption": "Why the minimum? Extra room on the right cannot cover a shortfall at the bottom."
+    },
+    {
+      "cueId": "second",
+      "sceneId": "second",
+      "eventIds": [],
+      "startSample": 2002642,
+      "speechSamples": 113333,
+      "stopSample": 2126055,
+      "firstFrame": 2003,
+      "stopFrame": 2126,
+      "caption": "The purple metal misses the via. Metal two fails before we measure any margins."
+    },
+    {
+      "cueId": "fires",
+      "sceneId": "fires",
+      "eventIds": [],
+      "startSample": 2126055,
+      "speechSamples": 142059,
+      "stopSample": 2278194,
+      "firstFrame": 2126,
+      "stopFrame": 2278,
+      "caption": "There are always two enclosure rules. Only metal two fails. Count rules and failures separately."
+    },
+    {
+      "cueId": "mask",
+      "sceneId": "mask",
+      "eventIds": [],
+      "startSample": 2278194,
+      "speechSamples": 159267,
+      "stopSample": 2447541,
+      "firstFrame": 2278,
+      "stopFrame": 2448,
+      "caption": "For the Boolean rule, keep vias overlapping metal one in area. Then remove those that also overlap metal two."
+    },
+    {
+      "cueId": "spanX",
+      "sceneId": "spanX",
+      "eventIds": [],
+      "startSample": 2447541,
+      "speechSamples": 132696,
+      "stopSample": 2590317,
+      "firstFrame": 2448,
+      "stopFrame": 2590,
+      "caption": "Project onto x. The smaller end is 7 and the larger start is 5. The shared length is 2."
+    },
+    {
+      "cueId": "spanY",
+      "sceneId": "spanY",
+      "eventIds": [],
+      "startSample": 2590317,
+      "speechSamples": 164145,
+      "stopSample": 2764542,
+      "firstFrame": 2590,
+      "stopFrame": 2765,
+      "caption": "Project onto y. The smaller end is 5 and the larger start is 8. The difference is not positive, so use zero."
+    },
+    {
+      "cueId": "product",
+      "sceneId": "product",
+      "eventIds": [],
+      "startSample": 2764542,
+      "speechSamples": 150594,
+      "stopSample": 2925216,
+      "firstFrame": 2765,
+      "stopFrame": 2925,
+      "caption": "Multiply both lengths to get 0 square units. A zero length on either axis makes the area zero."
+    },
+    {
+      "cueId": "boolean",
+      "sceneId": "boolean",
+      "eventIds": [],
+      "startSample": 2925216,
+      "speechSamples": 136440,
+      "stopSample": 3071736,
+      "firstFrame": 2925,
+      "stopFrame": 3072,
+      "caption": "The Boolean rule asks for overlap with metal one and no overlap with metal two. This via matches."
+    },
+    {
+      "cueId": "truth",
+      "sceneId": "truth",
+      "eventIds": [],
+      "startSample": 3071736,
+      "speechSamples": 194551,
+      "stopSample": 3276367,
+      "firstFrame": 3072,
+      "stopFrame": 3276,
+      "caption": "List the four pairs of overlap flags. One means overlap, zero means none. Only one followed by zero produces a match."
+    },
+    {
+      "cueId": "separate",
+      "sceneId": "separate",
+      "eventIds": [],
+      "startSample": 3276367,
+      "speechSamples": 221697,
+      "stopSample": 3507736,
+      "firstFrame": 3276,
+      "stopFrame": 3508,
+      "caption": "Only metal two fails enclosure. The fires list has one entry. The Boolean rule selects the via. Record that match separately, outside the fires list."
+    },
+    {
+      "cueId": "width",
+      "sceneId": "width",
+      "eventIds": [],
+      "startSample": 3507736,
+      "speechSamples": 104570,
+      "stopSample": 3622386,
+      "firstFrame": 3508,
+      "stopFrame": 3622,
+      "caption": "The bar on the right is one unit wide. Metal one requires at least three."
+    },
+    {
+      "cueId": "gap",
+      "sceneId": "gap",
+      "eventIds": [],
+      "startSample": 3622386,
+      "speechSamples": 181204,
+      "stopSample": 3813670,
+      "firstFrame": 3622,
+      "stopFrame": 3814,
+      "caption": "The two left shapes overlap vertically. The horizontal gap is eleven minus ten, just one unit, below the required two."
+    },
+    {
+      "cueId": "report",
+      "sceneId": "report",
+      "eventIds": [],
+      "startSample": 3813670,
+      "speechSamples": 330257,
+      "stopSample": 4154007,
+      "firstFrame": 3814,
+      "stopFrame": 4154,
+      "caption": "One width error on D. One gap error between A and B. Enclosure fails on metal two. How many errors in all? That makes 3 violations. Report Boolean matches separately. Here the count is 1.",
+      "recordedParts": [
+        {
+          "id": "width",
+          "caption": "One width error on D. ",
+          "offset": 0,
+          "speechSamples": 37757
+        },
+        {
+          "id": "gap",
+          "caption": "One gap error between A and B. ",
+          "offset": 37757,
+          "speechSamples": 49935
+        },
+        {
+          "id": "via",
+          "caption": "Enclosure fails on metal two. How many errors in all? ",
+          "offset": 87692,
+          "speechSamples": 88432
+        },
+        {
+          "id": "sum",
+          "caption": "That makes 3 violations. ",
+          "offset": 200124,
+          "speechSamples": 45219
+        },
+        {
+          "id": "boolean",
+          "caption": "Report Boolean matches separately. Here the count is 1.",
+          "offset": 245343,
+          "speechSamples": 84914
+        }
+      ],
+      "recordedStarts": {
+        "width": 0,
+        "gap": 37757,
+        "via": 87692,
+        "sum": 200124,
+        "boolean": 245343
+      },
+      "phrases": [
+        {
+          "id": "width",
+          "text": [
+            "细条太窄，记一条。",
+            "One width error on D. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 1,
+          "until": [
+            0.17025423703124384,
+            0.11094003884385183
+          ]
+        },
+        {
+          "id": "gap",
+          "text": [
+            "左边间距违规，再记一条。",
+            "One gap error between A and B. "
+          ],
+          "at": [
+            0.17025423703124384,
+            0.11094003884385183
+          ],
+          "firstFrame": 57,
+          "until": [
+            0.3824831988941735,
+            0.25766225829104683
+          ]
+        },
+        {
+          "id": "via",
+          "text": [
+            "第二层包围失败。合计几条？",
+            "Enclosure fails on metal two. How many errors in all? "
+          ],
+          "at": [
+            0.3824831988941735,
+            0.25766225829104683
+          ],
+          "firstFrame": 127,
+          "until": [
+            0.5994440554247035,
+            0.5174988320400074
+          ]
+        },
+        {
+          "id": "sum",
+          "text": [
+            "共 3 条违规。",
+            "That makes 3 violations. "
+          ],
+          "at": [
+            0.6721957991930619,
+            0.5880171712155893
+          ],
+          "firstFrame": 222,
+          "until": [
+            0.7790802360794086,
+            0.7208825370147824
+          ]
+        },
+        {
+          "id": "boolean",
+          "text": [
+            "布尔命中 1 次，单独报告。",
+            "Report Boolean matches separately. Here the count is 1."
+          ],
+          "at": [
+            0.7790802360794086,
+            0.7208825370147824
+          ],
+          "firstFrame": 258,
+          "until": [
+            0.9694442676172894,
+            0.9703822975462556
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9694442676172894,
+        0.9703822975462556
+      ],
+      "captionStopFrame": 321
+    },
+    {
+      "cueId": "touch",
+      "sceneId": "touch",
+      "eventIds": [],
+      "startSample": 4154007,
+      "speechSamples": 142614,
+      "stopSample": 4306701,
+      "firstFrame": 4154,
+      "stopFrame": 4307,
+      "caption": "Slide the purple metal down to the via. A shared edge has zero area. The Boolean rule still matches."
+    },
+    {
+      "cueId": "bet",
+      "sceneId": "bet",
+      "eventIds": [],
+      "startSample": 4306701,
+      "speechSamples": 172419,
+      "stopSample": 4536720,
+      "firstFrame": 4307,
+      "stopFrame": 4537,
+      "caption": "The purple bottom edge is at five. Move it down one unit. Will both the Boolean match and the enclosure violation disappear?"
+    },
+    {
+      "cueId": "partial",
+      "sceneId": "partial",
+      "eventIds": [],
+      "startSample": 4536720,
+      "speechSamples": 158921,
+      "stopSample": 4705721,
+      "firstFrame": 4537,
+      "stopFrame": 4706,
+      "caption": "Move down one. The Boolean match disappears. Half the via is still exposed, so enclosure fails."
+    },
+    {
+      "cueId": "symptom",
+      "sceneId": "symptom",
+      "eventIds": [],
+      "startSample": 4705721,
+      "speechSamples": 505152,
+      "stopSample": 5220953,
+      "firstFrame": 4706,
+      "stopFrame": 5221,
+      "caption": "Two squares are exposed. Does that mean two enclosure errors? The touching edge covered nothing. One row covers two squares. Count once per rule and via. Only metal two fails, so count one. Add one width error and one gap error. The total stays at three. With overlap, the separate Boolean count drops from one to zero.",
+      "recordedParts": [
+        {
+          "id": "ask",
+          "caption": "Two squares are exposed. Does that mean two enclosure errors? ",
+          "offset": 0,
+          "speechSamples": 95221
+        },
+        {
+          "id": "area",
+          "caption": "The touching edge covered nothing. One row covers two squares. ",
+          "offset": 119221,
+          "speechSamples": 88413
+        },
+        {
+          "id": "enclosure",
+          "caption": "Count once per rule and via. Only metal two fails, so count one. ",
+          "offset": 207634,
+          "speechSamples": 109123
+        },
+        {
+          "id": "total",
+          "caption": "Add one width error and one gap error. The total stays at three. ",
+          "offset": 316757,
+          "speechSamples": 94139
+        },
+        {
+          "id": "boolean",
+          "caption": "With overlap, the separate Boolean count drops from one to zero.",
+          "offset": 410896,
+          "speechSamples": 94256
+        }
+      ],
+      "recordedStarts": {
+        "ask": 0,
+        "area": 119221,
+        "enclosure": 207634,
+        "total": 316757,
+        "boolean": 410896
+      },
+      "phrases": [
+        {
+          "id": "ask",
+          "text": [
+            "露出两格，要记两条包围违规吗？",
+            "Two squares are exposed. Does that mean two enclosure errors? "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.16465159815433725,
+            0.18481189056580336
+          ]
+        },
+        {
+          "id": "area",
+          "text": [
+            "刚才相接，面积为零。现在重叠两格。",
+            "The touching edge covered nothing. One row covers two squares. "
+          ],
+          "at": [
+            0.21265323020982713,
+            0.23139284827029377
+          ],
+          "firstFrame": 106,
+          "until": [
+            0.4140160765466026,
+            0.40299127383392336
+          ]
+        },
+        {
+          "id": "enclosure",
+          "text": [
+            "每条规则按通孔计数。只有第二层失败，记一条。",
+            "Count once per rule and via. Only metal two fails, so count one. "
+          ],
+          "at": [
+            0.4140160765466026,
+            0.40299127383392336
+          ],
+          "firstFrame": 207,
+          "until": [
+            0.6567883308032473,
+            0.6147851841500528
+          ]
+        },
+        {
+          "id": "total",
+          "text": [
+            "再加宽度和间距，各一条，共三条。",
+            "Add one width error and one gap error. The total stays at three. "
+          ],
+          "at": [
+            0.6567883308032473,
+            0.6147851841500528
+          ],
+          "firstFrame": 328,
+          "until": [
+            0.8429646607984671,
+            0.7974970498726787
+          ]
+        },
+        {
+          "id": "boolean",
+          "text": [
+            "布尔命中另算，从一变零。",
+            "With overlap, the separate Boolean count drops from one to zero."
+          ],
+          "at": [
+            0.8429646607984671,
+            0.7974970498726787
+          ],
+          "firstFrame": 421,
+          "until": [
+            0.9798393145366943,
+            0.980435997764114
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9798393145366943,
+        0.980435997764114
+      ],
+      "captionStopFrame": 490
+    },
+    {
+      "cueId": "inside",
+      "sceneId": "inside",
+      "eventIds": [],
+      "startSample": 5220953,
+      "speechSamples": 283410,
+      "stopSample": 5514443,
+      "firstFrame": 5221,
+      "stopFrame": 5514,
+      "caption": "Move down one unit. Coverage rises from two squares to four. Before, the via stuck out. There was no margin to measure. Now the bottom edges meet. The margin is zero, still a failure.",
+      "recordedParts": [
+        {
+          "id": "move",
+          "caption": "Move down one unit. Coverage rises from two squares to four. ",
+          "offset": 0,
+          "speechSamples": 93686
+        },
+        {
+          "id": "before",
+          "caption": "Before, the via stuck out. There was no margin to measure. ",
+          "offset": 93686,
+          "speechSamples": 88638
+        },
+        {
+          "id": "after",
+          "caption": "Now the bottom edges meet. The margin is zero, still a failure.",
+          "offset": 182324,
+          "speechSamples": 101086
+        }
+      ],
+      "recordedStarts": {
+        "move": 0,
+        "before": 93686,
+        "after": 182324
+      },
+      "phrases": [
+        {
+          "id": "move",
+          "text": [
+            "再下一格，覆盖从两格变成四格。",
+            "Move down one unit. Coverage rises from two squares to four. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 1,
+          "until": [
+            0.3215999362170938,
+            0.3192136018262973
+          ]
+        },
+        {
+          "id": "before",
+          "text": [
+            "刚才没盖全，留量无从计算。",
+            "Before, the via stuck out. There was no margin to measure. "
+          ],
+          "at": [
+            0.3215999362170938,
+            0.3192136018262973
+          ],
+          "firstFrame": 90,
+          "until": [
+            0.6086628783486026,
+            0.6212272990561859
+          ]
+        },
+        {
+          "id": "after",
+          "text": [
+            "现在底边贴齐，量得零格，仍然失败。",
+            "Now the bottom edges meet. The margin is zero, still a failure."
+          ],
+          "at": [
+            0.6086628783486026,
+            0.6212272990561859
+          ],
+          "firstFrame": 169,
+          "until": [
+            0.9634697900962542,
+            0.9656547071450475
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9634697900962542,
+        0.9656547071450475
+      ],
+      "captionStopFrame": 267
+    },
+    {
+      "cueId": "zero",
+      "sceneId": "zero",
+      "eventIds": [],
+      "startSample": 5514443,
+      "speechSamples": 104881,
+      "stopSample": 5629404,
+      "firstFrame": 5514,
+      "stopFrame": 5629,
+      "caption": "The average margin is two and a half. Does that reveal the flush bottom edge?"
+    },
+    {
+      "cueId": "fit",
+      "sceneId": "fit",
+      "eventIds": [],
+      "startSample": 5629404,
+      "speechSamples": 250457,
+      "stopSample": 5889941,
+      "firstFrame": 5629,
+      "stopFrame": 5890,
+      "caption": "Move down one more unit. All four squares stay covered. The bottom margin grows from zero to one. The top drops from two to one. All four sides now pass on metal two.",
+      "recordedParts": [
+        {
+          "id": "move",
+          "caption": "Move down one more unit. All four squares stay covered. ",
+          "offset": 0,
+          "speechSamples": 83254
+        },
+        {
+          "id": "bottom",
+          "caption": "The bottom margin grows from zero to one. ",
+          "offset": 83254,
+          "speechSamples": 60051
+        },
+        {
+          "id": "top",
+          "caption": "The top drops from two to one. ",
+          "offset": 143305,
+          "speechSamples": 47115
+        },
+        {
+          "id": "all",
+          "caption": "All four sides now pass on metal two.",
+          "offset": 190420,
+          "speechSamples": 60037
+        }
+      ],
+      "recordedStarts": {
+        "move": 0,
+        "bottom": 83254,
+        "top": 143305,
+        "all": 190420
+      },
+      "phrases": [
+        {
+          "id": "move",
+          "text": [
+            "再下一格，覆盖仍是四格。",
+            "Move down one more unit. All four squares stay covered. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 1,
+          "until": [
+            0.29160379142935205,
+            0.3195477033972142
+          ]
+        },
+        {
+          "id": "bottom",
+          "text": [
+            "底边从零增到一。",
+            "The bottom margin grows from zero to one. "
+          ],
+          "at": [
+            0.29160379142935205,
+            0.3195477033972142
+          ],
+          "firstFrame": 70,
+          "until": [
+            0.4779512830751771,
+            0.5500370388850719
+          ]
+        },
+        {
+          "id": "top",
+          "text": [
+            "顶边从二减到一。",
+            "The top drops from two to one. "
+          ],
+          "at": [
+            0.4779512830751771,
+            0.5500370388850719
+          ],
+          "firstFrame": 114,
+          "until": [
+            0.6691620604863285,
+            0.730875077244307
+          ]
+        },
+        {
+          "id": "all",
+          "text": [
+            "四边都达标，第二层通过。",
+            "All four sides now pass on metal two."
+          ],
+          "at": [
+            0.6691620604863285,
+            0.730875077244307
+          ],
+          "firstFrame": 160,
+          "until": [
+            0.9576301464870431,
+            0.9613106775621121
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9576301464870431,
+        0.9613106775621121
+      ],
+      "captionStopFrame": 229
+    },
+    {
+      "cueId": "room",
+      "sceneId": "room",
+      "eventIds": [],
+      "startSample": 5889941,
+      "speechSamples": 159636,
+      "stopSample": 6092777,
+      "firstFrame": 5890,
+      "stopFrame": 6093,
+      "caption": "Hold the via fixed and work backwards. Extend the via by one unit on every side. How large is the new box?"
+    },
+    {
+      "cueId": "height",
+      "sceneId": "height",
+      "eventIds": [],
+      "startSample": 6092777,
+      "speechSamples": 175469,
+      "stopSample": 6278326,
+      "firstFrame": 6093,
+      "stopFrame": 6278,
+      "caption": "Two plus one above and one below gives a height of four. Purple is exactly four units tall, so its bottom must sit at 2."
+    },
+    {
+      "cueId": "range",
+      "sceneId": "range",
+      "eventIds": [],
+      "startSample": 6278326,
+      "speechSamples": 173873,
+      "stopSample": 6462279,
+      "firstFrame": 6278,
+      "stopFrame": 6462,
+      "caption": "Purple is ten wide. Cover both edges of the dashed box and stay inside the chip. Its left edge can range from 0 to 4."
+    },
+    {
+      "cueId": "slide",
+      "sceneId": "slide",
+      "eventIds": [],
+      "startSample": 6462279,
+      "speechSamples": 181984,
+      "stopSample": 6694687,
+      "firstFrame": 6462,
+      "stopFrame": 6695,
+      "caption": "Move purple right one unit. Its flush left edge fails metal two. Shift only the via three units right. Which layer fails?",
+      "recordedParts": [
+        {
+          "id": "move",
+          "caption": "Move purple right one unit. Its flush left edge fails metal two. ",
+          "offset": 0,
+          "speechSamples": 95517
+        },
+        {
+          "id": "ask",
+          "caption": "Shift only the via three units right. Which layer fails?",
+          "offset": 95517,
+          "speechSamples": 86467
+        }
+      ],
+      "recordedStarts": {
+        "move": 0,
+        "ask": 95517
+      },
+      "phrases": [
+        {
+          "id": "move",
+          "text": [
+            "紫色右移一格，左边贴齐，第二层失败。",
+            "Move purple right one unit. Its flush left edge fails metal two. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.3945306805190022,
+            0.41098843413307634
+          ]
+        },
+        {
+          "id": "ask",
+          "text": [
+            "紫色不动。把通孔右移三格，哪层会失败？",
+            "Shift only the via three units right. Which layer fails?"
+          ],
+          "at": [
+            0.3945306805190022,
+            0.41098843413307634
+          ],
+          "firstFrame": 103,
+          "until": [
+            0.8065481442832261,
+            0.7830367285119273
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.8065481442832261,
+        0.7830367285119273
+      ],
+      "captionStopFrame": 211
+    },
+    {
+      "cueId": "return",
+      "sceneId": "return",
+      "eventIds": [],
+      "startSample": 6694687,
+      "speechSamples": 341856,
+      "stopSample": 7046239,
+      "firstFrame": 6695,
+      "stopFrame": 7046,
+      "caption": "At six, the via clears the left edge of metal two by one. Both layers pass. At eight, the right edge reaches ten. It meets the edge of metal one. Still one enclosure error, now on metal one instead of two. Restore the layout.",
+      "recordedParts": [
+        {
+          "id": "via6",
+          "caption": "At six, the via clears the left edge of metal two by one. Both layers pass. ",
+          "offset": 0,
+          "speechSamples": 119023
+        },
+        {
+          "id": "via8",
+          "caption": "At eight, the right edge reaches ten. It meets the edge of metal one. ",
+          "offset": 119023,
+          "speechSamples": 100266
+        },
+        {
+          "id": "change",
+          "caption": "Still one enclosure error, now on metal one instead of two. ",
+          "offset": 219289,
+          "speechSamples": 92589
+        },
+        {
+          "id": "restore",
+          "caption": "Restore the layout.",
+          "offset": 311878,
+          "speechSamples": 29978
+        }
+      ],
+      "recordedStarts": {
+        "via6": 0,
+        "via8": 119023,
+        "change": 219289,
+        "restore": 311878
+      },
+      "phrases": [
+        {
+          "id": "via6",
+          "text": [
+            "左端到六，第二层左边空出一格，两层都通过。",
+            "At six, the via clears the left edge of metal two by one. Both layers pass. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.3097508274981604,
+            0.3385644229018751
+          ]
+        },
+        {
+          "id": "via8",
+          "text": [
+            "左端到八，右端到十，刚好贴住第一层。",
+            "At eight, the right edge reaches ten. It meets the edge of metal one. "
+          ],
+          "at": [
+            0.3097508274981604,
+            0.3385644229018751
+          ],
+          "firstFrame": 119,
+          "until": [
+            0.5840615923846768,
+            0.623774007828145
+          ]
+        },
+        {
+          "id": "change",
+          "text": [
+            "和起点相比，仍是一条包围违规。失败的层换了。",
+            "Still one enclosure error, now on metal one instead of two. "
+          ],
+          "at": [
+            0.5840615923846768,
+            0.623774007828145
+          ],
+          "firstFrame": 225,
+          "until": [
+            0.8889215352333506,
+            0.8871461405425086
+          ]
+        },
+        {
+          "id": "restore",
+          "text": [
+            "现在复原。",
+            "Restore the layout."
+          ],
+          "at": [
+            0.8889215352333506,
+            0.8871461405425086
+          ],
+          "firstFrame": 342,
+          "until": [
+            0.9747889327158841,
+            0.972419442927362
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9747889327158841,
+        0.972419442927362
+      ],
+      "captionStopFrame": 375
+    },
+    {
+      "cueId": "transfer",
+      "sceneId": "transfer",
+      "eventIds": [],
+      "startSample": 7046239,
+      "speechSamples": 255633,
+      "stopSample": 7311952,
+      "firstFrame": 7046,
+      "stopFrame": 7312,
+      "caption": "Shift purple two units right to cover the right column. One times two gives two shared squares, ruling out a Boolean match. Half the via is exposed, so metal two fails."
+    },
+    {
+      "cueId": "bounds",
+      "sceneId": "bounds",
+      "eventIds": [],
+      "startSample": 7311952,
+      "speechSamples": 225714,
+      "stopSample": 7547746,
+      "firstFrame": 7312,
+      "stopFrame": 7548,
+      "caption": "Shift purple two units left. Both layers pass. Each layer needs one rectangle with a margin of at least one on all sides. Find another solution in the lab."
+    },
+    {
+      "cueId": "verdict",
+      "sceneId": "verdict",
+      "eventIds": [],
+      "startSample": 7547746,
+      "speechSamples": 190764,
+      "stopSample": 7748590,
+      "firstFrame": 7548,
+      "stopFrame": 7749,
+      "caption": "Both enclosures pass, but two single-layer violations remain. Move the via. Predict overlap, containment and margins."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Read the deck",
+      "firstId": "via",
+      "startSample": 0,
+      "firstFrame": 0
+    },
+    {
+      "title": "Enclosure",
+      "firstId": "loop",
+      "startSample": 1219866,
+      "firstFrame": 1220
+    },
+    {
+      "title": "Boolean tests",
+      "firstId": "mask",
+      "startSample": 2278194,
+      "firstFrame": 2278
+    },
+    {
+      "title": "Read the reports",
+      "firstId": "separate",
+      "startSample": 3276367,
+      "firstFrame": 3276
+    },
+    {
+      "title": "Boundary cases",
+      "firstId": "touch",
+      "startSample": 4154007,
+      "firstFrame": 4154
+    },
+    {
+      "title": "Find legal positions",
+      "firstId": "room",
+      "startSample": 5889941,
+      "firstFrame": 5890
+    }
+  ]
+}

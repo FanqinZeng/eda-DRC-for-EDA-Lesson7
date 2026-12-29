@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.925
+The gold square is a via. Is touching one metal enough to reach the other?
+
+2
+00:00:04.345 --> 00:00:11.672
+Look down on the via. Its lower left corner is at 5, 3. Move two units right and two up to reach the opposite corner.
+
+3
+00:00:12.092 --> 00:00:18.964
+Of eight rules, three check width and two check spacing. Comparing shapes on one layer is still a single-layer check.
+
+4
+00:00:19.393 --> 00:00:23.925
+All four rules mention vias. Which ones actually need to look at another layer?
+
+5
+00:00:26.025 --> 00:00:29.101
+Count the dots. Via width reads just one layer.
+
+6
+00:00:29.101 --> 00:00:32.823
+Enclosure reads two layers. Metal one encloses the via.
+
+7
+00:00:32.823 --> 00:00:35.631
+Switch to metal two. Enclosure fails.
+
+8
+00:00:35.631 --> 00:00:41.106
+The Boolean rule reads all three layers. Only metal one overlaps the via, so it matches.
+
+9
+00:00:41.106 --> 00:00:46.400
+Three rules cross layers. One enclosure fails. Record the Boolean hit separately.
+
+10
+00:00:46.815 --> 00:00:50.408
+Both rules enclose a via. Test each outer metal separately.
+
+11
+00:00:50.828 --> 00:00:56.208
+Try one metal shape at a time. If it contains the whole via, measure all four margins.
+
+12
+00:00:56.628 --> 00:01:01.885
+Metal one has three candidates. A contains the via. Now test that shape’s margins.
+
+13
+00:01:02.305 --> 00:01:08.588
+Subtract the outer left edge from the via’s left edge to get 3. Reverse the subtraction on the right to get 3.
+
+14
+00:01:09.008 --> 00:01:13.305
+The bottom margin is 1 and the top margin is 1. Each must reach one.
+
+15
+00:01:13.725 --> 00:01:18.088
+The smallest of the four margins is exactly one. Metal one passes.
+
+16
+00:01:18.508 --> 00:01:23.024
+Why the minimum? Extra room on the right cannot cover a shortfall at the bottom.
+
+17
+00:01:23.444 --> 00:01:28.166
+The purple metal misses the via. Metal two fails before we measure any margins.
+
+18
+00:01:28.586 --> 00:01:34.505
+There are always two enclosure rules. Only metal two fails. Count rules and failures separately.
+
+19
+00:01:34.925 --> 00:01:41.561
+For the Boolean rule, keep vias overlapping metal one in area. Then remove those that also overlap metal two.
+
+20
+00:01:41.981 --> 00:01:47.510
+Project onto x. The smaller end is 7 and the larger start is 5. The shared length is 2.
+
+21
+00:01:47.930 --> 00:01:54.770
+Project onto y. The smaller end is 5 and the larger start is 8. The difference is not positive, so use zero.
+
+22
+00:01:55.190 --> 00:02:01.464
+Multiply both lengths to get 0 square units. A zero length on either axis makes the area zero.
+
+23
+00:02:01.884 --> 00:02:07.569
+The Boolean rule asks for overlap with metal one and no overlap with metal two. This via matches.
+
+24
+00:02:07.989 --> 00:02:16.096
+List the four pairs of overlap flags. One means overlap, zero means none. Only one followed by zero produces a match.
+
+25
+00:02:16.516 --> 00:02:25.753
+Only metal two fails enclosure. The fires list has one entry. The Boolean rule selects the via. Record that match separately, outside the fires list.
+
+26
+00:02:26.156 --> 00:02:30.513
+The bar on the right is one unit wide. Metal one requires at least three.
+
+27
+00:02:30.933 --> 00:02:38.483
+The two left shapes overlap vertically. The horizontal gap is eleven minus ten, just one unit, below the required two.
+
+28
+00:02:38.903 --> 00:02:40.477
+One width error on D.
+
+29
+00:02:40.477 --> 00:02:42.557
+One gap error between A and B.
+
+30
+00:02:42.557 --> 00:02:47.242
+Enclosure fails on metal two. How many errors in all?
+
+31
+00:02:47.242 --> 00:02:49.126
+That makes 3 violations.
+
+32
+00:02:49.126 --> 00:02:52.664
+Report Boolean matches separately. Here the count is 1.
+
+33
+00:02:53.084 --> 00:02:59.026
+Slide the purple metal down to the via. A shared edge has zero area. The Boolean rule still matches.
+
+34
+00:02:59.446 --> 00:03:06.630
+The purple bottom edge is at five. Move it down one unit. Will both the Boolean match and the enclosure violation disappear?
+
+35
+00:03:09.030 --> 00:03:15.652
+Move down one. The Boolean match disappears. Half the via is still exposed, so enclosure fails.
+
+36
+00:03:16.072 --> 00:03:21.040
+Two squares are exposed. Does that mean two enclosure errors?
+
+37
+00:03:21.040 --> 00:03:24.724
+The touching edge covered nothing. One row covers two squares.
+
+38
+00:03:24.724 --> 00:03:29.270
+Count once per rule and via. Only metal two fails, so count one.
+
+39
+00:03:29.270 --> 00:03:33.193
+Add one width error and one gap error. The total stays at three.
+
+40
+00:03:33.193 --> 00:03:37.120
+With overlap, the separate Boolean count drops from one to zero.
+
+41
+00:03:37.540 --> 00:03:41.444
+Move down one unit. Coverage rises from two squares to four.
+
+42
+00:03:41.444 --> 00:03:45.137
+Before, the via stuck out. There was no margin to measure.
+
+43
+00:03:45.137 --> 00:03:49.349
+Now the bottom edges meet. The margin is zero, still a failure.
+
+44
+00:03:49.769 --> 00:03:54.139
+The average margin is two and a half. Does that reveal the flush bottom edge?
+
+45
+00:03:54.559 --> 00:03:58.028
+Move down one more unit. All four squares stay covered.
+
+46
+00:03:58.028 --> 00:04:00.530
+The bottom margin grows from zero to one.
+
+47
+00:04:00.530 --> 00:04:02.493
+The top drops from two to one.
+
+48
+00:04:02.493 --> 00:04:04.995
+All four sides now pass on metal two.
+
+49
+00:04:05.415 --> 00:04:12.066
+Hold the via fixed and work backwards. Extend the via by one unit on every side. How large is the new box?
+
+50
+00:04:13.866 --> 00:04:21.177
+Two plus one above and one below gives a height of four. Purple is exactly four units tall, so its bottom must sit at 2.
+
+51
+00:04:21.597 --> 00:04:28.842
+Purple is ten wide. Cover both edges of the dashed box and stay inside the chip. Its left edge can range from 0 to 4.
+
+52
+00:04:29.262 --> 00:04:33.242
+Move purple right one unit. Its flush left edge fails metal two.
+
+53
+00:04:33.242 --> 00:04:36.845
+Shift only the via three units right. Which layer fails?
+
+54
+00:04:38.946 --> 00:04:43.905
+At six, the via clears the left edge of metal two by one. Both layers pass.
+
+55
+00:04:43.905 --> 00:04:48.083
+At eight, the right edge reaches ten. It meets the edge of metal one.
+
+56
+00:04:48.083 --> 00:04:51.941
+Still one enclosure error, now on metal one instead of two.
+
+57
+00:04:51.941 --> 00:04:53.190
+Restore the layout.
+
+58
+00:04:53.594 --> 00:05:04.245
+Shift purple two units right to cover the right column. One times two gives two shared squares, ruling out a Boolean match. Half the via is exposed, so metal two fails.
+
+59
+00:05:04.665 --> 00:05:14.070
+Shift purple two units left. Both layers pass. Each layer needs one rectangle with a margin of at least one on all sides. Find another solution in the lab.
+
+60
+00:05:14.490 --> 00:05:22.438
+Both enclosures pass, but two single-layer violations remain. Move the via. Predict overlap, containment and margins.
+

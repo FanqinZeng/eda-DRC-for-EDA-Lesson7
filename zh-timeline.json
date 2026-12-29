@@ -1,0 +1,1433 @@
+{
+  "sampleRate": 24000,
+  "fps": 24,
+  "samples": 8825802,
+  "durationSeconds": 367.74175,
+  "frameCount": 8826,
+  "chapters": [
+    {
+      "title": "先看一个通孔",
+      "sceneId": "via",
+      "startMs": 0,
+      "firstFrame": 0
+    },
+    {
+      "title": "从俯视图读坐标",
+      "sceneId": "coords",
+      "startMs": 7093,
+      "firstFrame": 170
+    },
+    {
+      "title": "八条规则如何分类",
+      "sceneId": "deck",
+      "startMs": 17438,
+      "firstFrame": 419
+    },
+    {
+      "title": "看到通孔就跨层吗？",
+      "sceneId": "guess",
+      "startMs": 26171,
+      "firstFrame": 628
+    },
+    {
+      "title": "找出跨层规则",
+      "sceneId": "cross",
+      "startMs": 37032,
+      "firstFrame": 889
+    },
+    {
+      "title": "看规则读取的图层",
+      "sceneId": "fields",
+      "startMs": 56764,
+      "firstFrame": 1362
+    },
+    {
+      "title": "先找外框，再量边",
+      "sceneId": "loop",
+      "startMs": 61876,
+      "firstFrame": 1485
+    },
+    {
+      "title": "第一层的三个候选",
+      "sceneId": "candidates",
+      "startMs": 66938,
+      "firstFrame": 1607
+    },
+    {
+      "title": "左右的减法次序",
+      "sceneId": "sidesX",
+      "startMs": 75345,
+      "firstFrame": 1808
+    },
+    {
+      "title": "上下也要达标",
+      "sceneId": "sidesY",
+      "startMs": 85064,
+      "firstFrame": 2042
+    },
+    {
+      "title": "四边都要留够",
+      "sceneId": "margin",
+      "startMs": 93266,
+      "firstFrame": 2238
+    },
+    {
+      "title": "为何取最小值",
+      "sceneId": "weakest",
+      "startMs": 98059,
+      "firstFrame": 2353
+    },
+    {
+      "title": "换一层再查",
+      "sceneId": "second",
+      "startMs": 103684,
+      "firstFrame": 2488
+    },
+    {
+      "title": "两条规则，几条触发？",
+      "sceneId": "fires",
+      "startMs": 108781,
+      "firstFrame": 2611
+    },
+    {
+      "title": "布尔条件检查什么",
+      "sceneId": "mask",
+      "startMs": 117642,
+      "firstFrame": 2823
+    },
+    {
+      "title": "横向公共长度",
+      "sceneId": "spanX",
+      "startMs": 127127,
+      "firstFrame": 3051
+    },
+    {
+      "title": "纵向公共长度",
+      "sceneId": "spanY",
+      "startMs": 135139,
+      "firstFrame": 3243
+    },
+    {
+      "title": "算出重叠面积",
+      "sceneId": "product",
+      "startMs": 143728,
+      "firstFrame": 3449
+    },
+    {
+      "title": "布尔筛选看重叠",
+      "sceneId": "boolean",
+      "startMs": 150880,
+      "firstFrame": 3621
+    },
+    {
+      "title": "四种组合，只有一种命中",
+      "sceneId": "truth",
+      "startMs": 159029,
+      "firstFrame": 3817
+    },
+    {
+      "title": "哪一列属于包围检查？",
+      "sceneId": "separate",
+      "startMs": 168261,
+      "firstFrame": 4038
+    },
+    {
+      "title": "为什么还有宽度违规",
+      "sceneId": "width",
+      "startMs": 178466,
+      "firstFrame": 4283
+    },
+    {
+      "title": "为什么还有间距违规",
+      "sceneId": "gap",
+      "startMs": 183495,
+      "firstFrame": 4404
+    },
+    {
+      "title": "逐条核对违规来源",
+      "sceneId": "report",
+      "startMs": 192884,
+      "firstFrame": 4629
+    },
+    {
+      "title": "相接时面积为零",
+      "sceneId": "touch",
+      "startMs": 206630,
+      "firstFrame": 4959
+    },
+    {
+      "title": "再移一格，谁先改变？",
+      "sceneId": "bet",
+      "startMs": 214086,
+      "firstFrame": 5138
+    },
+    {
+      "title": "重叠不等于包含",
+      "sceneId": "partial",
+      "startMs": 224580,
+      "firstFrame": 5390
+    },
+    {
+      "title": "露出两格，记几条？",
+      "sceneId": "symptom",
+      "startMs": 230688,
+      "firstFrame": 5537
+    },
+    {
+      "title": "没包全，还是贴边？",
+      "sceneId": "inside",
+      "startMs": 251521,
+      "firstFrame": 6036
+    },
+    {
+      "title": "平均值会给出错觉",
+      "sceneId": "zero",
+      "startMs": 263018,
+      "firstFrame": 6312
+    },
+    {
+      "title": "盖住的面积没变",
+      "sceneId": "fit",
+      "startMs": 268385,
+      "firstFrame": 6441
+    },
+    {
+      "title": "能反推可行位置吗？",
+      "sceneId": "room",
+      "startMs": 278297,
+      "firstFrame": 6679
+    },
+    {
+      "title": "上下能移动多少？",
+      "sceneId": "height",
+      "startMs": 288696,
+      "firstFrame": 6929
+    },
+    {
+      "title": "左右能移动多少？",
+      "sceneId": "range",
+      "startMs": 297978,
+      "firstFrame": 7151
+    },
+    {
+      "title": "移动通孔，哪层会失败？",
+      "sceneId": "slide",
+      "startMs": 308995,
+      "firstFrame": 7416
+    },
+    {
+      "title": "沿途逐层核对",
+      "sceneId": "return",
+      "startMs": 319856,
+      "firstFrame": 7677
+    },
+    {
+      "title": "实验一 · 覆盖一半",
+      "sceneId": "transfer",
+      "startMs": 335880,
+      "firstFrame": 8061
+    },
+    {
+      "title": "实验二 · 核对两层",
+      "sceneId": "bounds",
+      "startMs": 347285,
+      "firstFrame": 8335
+    },
+    {
+      "title": "能区分三种判断吗？",
+      "sceneId": "verdict",
+      "startMs": 358093,
+      "firstFrame": 8594
+    }
+  ],
+  "cues": [
+    {
+      "cueId": "via",
+      "sceneId": "via",
+      "eventIds": [],
+      "startSample": 0,
+      "speechSamples": 160141,
+      "stopSample": 170221,
+      "firstFrame": 0,
+      "stopFrame": 170,
+      "caption": "金色方块是通孔。只要碰到一层金属，就能安全地接到另一层吗？"
+    },
+    {
+      "cueId": "coords",
+      "sceneId": "coords",
+      "eventIds": [],
+      "startSample": 170221,
+      "speechSamples": 238211,
+      "stopSample": 418512,
+      "firstFrame": 170,
+      "stopFrame": 419,
+      "caption": "从上往下看，通孔左下角在横坐标 5，纵坐标 3。向右两格，向上两格，找到它的右上角。"
+    },
+    {
+      "cueId": "deck",
+      "sceneId": "deck",
+      "eventIds": [],
+      "startSample": 418512,
+      "speechSamples": 199286,
+      "stopSample": 628094,
+      "firstFrame": 419,
+      "stopFrame": 628,
+      "caption": "八条规则，三条查宽度，两条查间距。比较同层两个图形，仍是单层检查。"
+    },
+    {
+      "cueId": "guess",
+      "sceneId": "guess",
+      "eventIds": [],
+      "startSample": 628094,
+      "speechSamples": 210281,
+      "stopSample": 888775,
+      "firstFrame": 628,
+      "stopFrame": 889,
+      "caption": "下面四条规则都提到了通孔。先别看名字，想一想，哪几条必须同时读取别的图层？"
+    },
+    {
+      "cueId": "cross",
+      "sceneId": "cross",
+      "eventIds": [],
+      "startSample": 888775,
+      "speechSamples": 463597,
+      "stopSample": 1362332,
+      "firstFrame": 889,
+      "stopFrame": 1362,
+      "caption": "数一数亮点。通孔宽度只读一层。包围要读两层。第一层金属包得住。换成第二层金属，包围失败。布尔规则读三层。只和第一层重叠，命中。三条跨层规则，包围违规一条。布尔命中另记。",
+      "recordedParts": [
+        {
+          "id": "width",
+          "caption": "数一数亮点。通孔宽度只读一层。",
+          "offset": 0,
+          "speechSamples": 82612
+        },
+        {
+          "id": "first",
+          "caption": "包围要读两层。第一层金属包得住。",
+          "offset": 82612,
+          "speechSamples": 83477
+        },
+        {
+          "id": "second",
+          "caption": "换成第二层金属，包围失败。",
+          "offset": 166089,
+          "speechSamples": 76067
+        },
+        {
+          "id": "boolean",
+          "caption": "布尔规则读三层。只和第一层重叠，命中。",
+          "offset": 242156,
+          "speechSamples": 103189
+        },
+        {
+          "id": "total",
+          "caption": "三条跨层规则，包围违规一条。布尔命中另记。",
+          "offset": 345345,
+          "speechSamples": 118252
+        }
+      ],
+      "recordedStarts": {
+        "width": 0,
+        "first": 82612,
+        "second": 166089,
+        "boolean": 242156,
+        "total": 345345
+      },
+      "phrases": [
+        {
+          "id": "width",
+          "text": [
+            "数一数亮点。通孔宽度只读一层。",
+            "Count the dots. Via width reads just one layer. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.1744499606172013,
+            0.14794921385696105
+          ]
+        },
+        {
+          "id": "first",
+          "text": [
+            "包围要读两层。第一层金属包得住。",
+            "Enclosure reads two layers. Metal one encloses the via. "
+          ],
+          "at": [
+            0.1744499606172013,
+            0.14794921385696105
+          ],
+          "firstFrame": 83,
+          "until": [
+            0.350726522889536,
+            0.3269813911074145
+          ]
+        },
+        {
+          "id": "second",
+          "text": [
+            "换成第二层金属，包围失败。",
+            "Switch to metal two. Enclosure fails. "
+          ],
+          "at": [
+            0.350726522889536,
+            0.3269813911074145
+          ],
+          "firstFrame": 166,
+          "until": [
+            0.5113555495959303,
+            0.46206571734925994
+          ]
+        },
+        {
+          "id": "boolean",
+          "text": [
+            "布尔规则读三层。只和第一层重叠，命中。",
+            "The Boolean rule reads all three layers. Only metal one overlaps the via, so it matches. "
+          ],
+          "at": [
+            0.5113555495959303,
+            0.46206571734925994
+          ],
+          "firstFrame": 242,
+          "until": [
+            0.729257512823166,
+            0.725410107123889
+          ]
+        },
+        {
+          "id": "total",
+          "text": [
+            "三条跨层规则，包围违规一条。布尔命中另记。",
+            "Three rules cross layers. One enclosure fails. Record the Boolean hit separately."
+          ],
+          "at": [
+            0.729257512823166,
+            0.725410107123889
+          ],
+          "firstFrame": 346,
+          "until": [
+            0.9789676849882908,
+            0.9800382800052109
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9789676849882908,
+        0.9800382800052109
+      ],
+      "captionStopFrame": 464
+    },
+    {
+      "cueId": "fields",
+      "sceneId": "fields",
+      "eventIds": [],
+      "startSample": 1362332,
+      "speechSamples": 112611,
+      "stopSample": 1485023,
+      "firstFrame": 1362,
+      "stopFrame": 1485,
+      "caption": "内层都是通孔。外层金属不同，分两次查。"
+    },
+    {
+      "cueId": "loop",
+      "sceneId": "loop",
+      "eventIds": [],
+      "startSample": 1485023,
+      "speechSamples": 111415,
+      "stopSample": 1606518,
+      "firstFrame": 1485,
+      "stopFrame": 1607,
+      "caption": "逐块找金属。能装下整个通孔，才量四边。"
+    },
+    {
+      "cueId": "candidates",
+      "sceneId": "candidates",
+      "eventIds": [],
+      "startSample": 1606518,
+      "speechSamples": 191683,
+      "stopSample": 1808281,
+      "firstFrame": 1607,
+      "stopFrame": 1808,
+      "caption": "第一层有三块金属。其中 A 包含通孔。能否通过，还要看这一块的实际留量。"
+    },
+    {
+      "cueId": "sidesX",
+      "sceneId": "sidesX",
+      "eventIds": [],
+      "startSample": 1808281,
+      "speechSamples": 223169,
+      "stopSample": 2041530,
+      "firstFrame": 1808,
+      "stopFrame": 2042,
+      "caption": "从通孔左端减去外框左端，得 3 格。换到右边，要用外框右端减去通孔右端，得 3 格。"
+    },
+    {
+      "cueId": "sidesY",
+      "sceneId": "sidesY",
+      "eventIds": [],
+      "startSample": 2041530,
+      "speechSamples": 186774,
+      "stopSample": 2238384,
+      "firstFrame": 2042,
+      "stopFrame": 2238,
+      "caption": "往下量有 1 格，往上量有 1 格。要让上下两边同时达标，两项都得至少是一。"
+    },
+    {
+      "cueId": "margin",
+      "sceneId": "margin",
+      "eventIds": [],
+      "startSample": 2238384,
+      "speechSamples": 104948,
+      "stopSample": 2353412,
+      "firstFrame": 2238,
+      "stopFrame": 2353,
+      "caption": "四边取最小值，恰好一格，第一层通过。"
+    },
+    {
+      "cueId": "weakest",
+      "sceneId": "weakest",
+      "eventIds": [],
+      "startSample": 2353412,
+      "speechSamples": 124918,
+      "stopSample": 2488410,
+      "firstFrame": 2353,
+      "stopFrame": 2488,
+      "caption": "为什么取最小值？右边再宽，也补不了底边的缺口。"
+    },
+    {
+      "cueId": "second",
+      "sceneId": "second",
+      "eventIds": [],
+      "startSample": 2488410,
+      "speechSamples": 112243,
+      "stopSample": 2610733,
+      "firstFrame": 2488,
+      "stopFrame": 2611,
+      "caption": "紫色金属没盖住通孔，第二层不用量就失败了。"
+    },
+    {
+      "cueId": "fires",
+      "sceneId": "fires",
+      "eventIds": [],
+      "startSample": 2610733,
+      "speechSamples": 202590,
+      "stopSample": 2823403,
+      "firstFrame": 2611,
+      "stopFrame": 2823,
+      "caption": "包围规则固定有两条。当前只有第二层失败，触发一条。规则数和违规数要分开读。"
+    },
+    {
+      "cueId": "mask",
+      "sceneId": "mask",
+      "eventIds": [],
+      "startSample": 2823403,
+      "speechSamples": 217563,
+      "stopSample": 3051046,
+      "firstFrame": 2823,
+      "stopFrame": 3051,
+      "caption": "布尔规则换了一个问题。先找与第一层有面积重叠的通孔，再排除与第二层有面积重叠的通孔。"
+    },
+    {
+      "cueId": "spanX",
+      "sceneId": "spanX",
+      "eventIds": [],
+      "startSample": 3051046,
+      "speechSamples": 182213,
+      "stopSample": 3243339,
+      "firstFrame": 3051,
+      "stopFrame": 3243,
+      "caption": "取横向投影。较小的终点是 7，较大的起点是 5。相减得到公共长度 2 格。"
+    },
+    {
+      "cueId": "spanY",
+      "sceneId": "spanY",
+      "eventIds": [],
+      "startSample": 3243339,
+      "speechSamples": 196044,
+      "stopSample": 3449463,
+      "firstFrame": 3243,
+      "stopFrame": 3449,
+      "caption": "取纵向投影。较小的终点是 5，较大的起点是 8。差值不为正，公共长度记为零。"
+    },
+    {
+      "cueId": "product",
+      "sceneId": "product",
+      "eventIds": [],
+      "startSample": 3449463,
+      "speechSamples": 161578,
+      "stopSample": 3621121,
+      "firstFrame": 3449,
+      "stopFrame": 3621,
+      "caption": "两段公共长度相乘，得到 0 平方格。一个方向为零，面积就为零。"
+    },
+    {
+      "cueId": "boolean",
+      "sceneId": "boolean",
+      "eventIds": [],
+      "startSample": 3621121,
+      "speechSamples": 185488,
+      "stopSample": 3816689,
+      "firstFrame": 3621,
+      "stopFrame": 3817,
+      "caption": "布尔筛选要求与第一层有面积重叠，同时与第二层没有面积重叠。当前命中。"
+    },
+    {
+      "cueId": "truth",
+      "sceneId": "truth",
+      "eventIds": [],
+      "startSample": 3816689,
+      "speechSamples": 211496,
+      "stopSample": 4038265,
+      "firstFrame": 3817,
+      "stopFrame": 4038,
+      "caption": "列出两层的四种组合。一代表重叠，零代表没有。只有第一层为一、第二层为零时才命中。"
+    },
+    {
+      "cueId": "separate",
+      "sceneId": "separate",
+      "eventIds": [],
+      "startSample": 4038265,
+      "speechSamples": 235242,
+      "stopSample": 4283179,
+      "firstFrame": 4038,
+      "stopFrame": 4283,
+      "caption": "只有第二层包围失败，触发列表记一条。布尔筛选命中的是通孔，单独记一次，不能算作包围违规。"
+    },
+    {
+      "cueId": "width",
+      "sceneId": "width",
+      "eventIds": [],
+      "startSample": 4283179,
+      "speechSamples": 110611,
+      "stopSample": 4403870,
+      "firstFrame": 4283,
+      "stopFrame": 4404,
+      "caption": "看右边的细条。短边一格，宽度至少要三格。"
+    },
+    {
+      "cueId": "gap",
+      "sceneId": "gap",
+      "eventIds": [],
+      "startSample": 4403870,
+      "speechSamples": 215274,
+      "stopSample": 4629224,
+      "firstFrame": 4404,
+      "stopFrame": 4629,
+      "caption": "再看左边两块金属。它们纵向投影重叠，横向间距是十一减十，只有一格，低于两格。"
+    },
+    {
+      "cueId": "report",
+      "sceneId": "report",
+      "eventIds": [],
+      "startSample": 4629224,
+      "speechSamples": 319809,
+      "stopSample": 4959113,
+      "firstFrame": 4629,
+      "stopFrame": 4959,
+      "caption": "细条太窄，记一条。左边间距违规，再记一条。第二层包围失败。合计几条？共 3 条违规。布尔命中 1 次，单独报告。",
+      "recordedParts": [
+        {
+          "id": "width",
+          "caption": "细条太窄，记一条。",
+          "offset": 0,
+          "speechSamples": 56165
+        },
+        {
+          "id": "gap",
+          "caption": "左边间距违规，再记一条。",
+          "offset": 56165,
+          "speechSamples": 70012
+        },
+        {
+          "id": "via",
+          "caption": "第二层包围失败。合计几条？",
+          "offset": 126177,
+          "speechSamples": 71573
+        },
+        {
+          "id": "sum",
+          "caption": "共 3 条违规。",
+          "offset": 221750,
+          "speechSamples": 35260
+        },
+        {
+          "id": "boolean",
+          "caption": "布尔命中 1 次，单独报告。",
+          "offset": 257010,
+          "speechSamples": 62799
+        }
+      ],
+      "recordedStarts": {
+        "width": 0,
+        "gap": 56165,
+        "via": 126177,
+        "sum": 221750,
+        "boolean": 257010
+      },
+      "phrases": [
+        {
+          "id": "width",
+          "text": [
+            "细条太窄，记一条。",
+            "One width error on D. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 1,
+          "until": [
+            0.17025423703124384,
+            0.11094003884385183
+          ]
+        },
+        {
+          "id": "gap",
+          "text": [
+            "左边间距违规，再记一条。",
+            "One gap error between A and B. "
+          ],
+          "at": [
+            0.17025423703124384,
+            0.11094003884385183
+          ],
+          "firstFrame": 57,
+          "until": [
+            0.3824831988941735,
+            0.25766225829104683
+          ]
+        },
+        {
+          "id": "via",
+          "text": [
+            "第二层包围失败。合计几条？",
+            "Enclosure fails on metal two. How many errors in all? "
+          ],
+          "at": [
+            0.3824831988941735,
+            0.25766225829104683
+          ],
+          "firstFrame": 127,
+          "until": [
+            0.5994440554247035,
+            0.5174988320400074
+          ]
+        },
+        {
+          "id": "sum",
+          "text": [
+            "共 3 条违规。",
+            "That makes 3 violations. "
+          ],
+          "at": [
+            0.6721957991930619,
+            0.5880171712155893
+          ],
+          "firstFrame": 222,
+          "until": [
+            0.7790802360794086,
+            0.7208825370147824
+          ]
+        },
+        {
+          "id": "boolean",
+          "text": [
+            "布尔命中 1 次，单独报告。",
+            "Report Boolean matches separately. Here the count is 1."
+          ],
+          "at": [
+            0.7790802360794086,
+            0.7208825370147824
+          ],
+          "firstFrame": 258,
+          "until": [
+            0.9694442676172894,
+            0.9703822975462556
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9694442676172894,
+        0.9703822975462556
+      ],
+      "captionStopFrame": 321
+    },
+    {
+      "cueId": "touch",
+      "sceneId": "touch",
+      "eventIds": [],
+      "startSample": 4959113,
+      "speechSamples": 168874,
+      "stopSample": 5138067,
+      "firstFrame": 4959,
+      "stopFrame": 5138,
+      "caption": "把紫色金属向下拖到刚好相接。公共边没有面积，布尔筛选仍然命中。"
+    },
+    {
+      "cueId": "bet",
+      "sceneId": "bet",
+      "eventIds": [],
+      "startSample": 5138067,
+      "speechSamples": 194257,
+      "stopSample": 5389924,
+      "firstFrame": 5138,
+      "stopFrame": 5390,
+      "caption": "紫色金属的底边在第五格。再往下一格，你猜，布尔命中和包围违规会同时消失吗？"
+    },
+    {
+      "cueId": "partial",
+      "sceneId": "partial",
+      "eventIds": [],
+      "startSample": 5389924,
+      "speechSamples": 136505,
+      "stopSample": 5536509,
+      "firstFrame": 5390,
+      "stopFrame": 5537,
+      "caption": "下移一格，布尔命中消失。通孔还露着一半，包围失败。"
+    },
+    {
+      "cueId": "symptom",
+      "sceneId": "symptom",
+      "eventIds": [],
+      "startSample": 5536509,
+      "speechSamples": 489903,
+      "stopSample": 6036492,
+      "firstFrame": 5537,
+      "stopFrame": 6036,
+      "caption": "露出两格，要记两条包围违规吗？刚才相接，面积为零。现在重叠两格。每条规则按通孔计数。只有第二层失败，记一条。再加宽度和间距，各一条，共三条。布尔命中另算，从一变零。",
+      "recordedParts": [
+        {
+          "id": "ask",
+          "caption": "露出两格，要记两条包围违规吗？",
+          "offset": 0,
+          "speechSamples": 82323
+        },
+        {
+          "id": "area",
+          "caption": "刚才相接，面积为零。现在重叠两格。",
+          "offset": 106323,
+          "speechSamples": 100678
+        },
+        {
+          "id": "enclosure",
+          "caption": "每条规则按通孔计数。只有第二层失败，记一条。",
+          "offset": 207001,
+          "speechSamples": 121382
+        },
+        {
+          "id": "total",
+          "caption": "再加宽度和间距，各一条，共三条。",
+          "offset": 328383,
+          "speechSamples": 93085
+        },
+        {
+          "id": "boolean",
+          "caption": "布尔命中另算，从一变零。",
+          "offset": 421468,
+          "speechSamples": 68435
+        }
+      ],
+      "recordedStarts": {
+        "ask": 0,
+        "area": 106323,
+        "enclosure": 207001,
+        "total": 328383,
+        "boolean": 421468
+      },
+      "phrases": [
+        {
+          "id": "ask",
+          "text": [
+            "露出两格，要记两条包围违规吗？",
+            "Two squares are exposed. Does that mean two enclosure errors? "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.16465159815433725,
+            0.18481189056580336
+          ]
+        },
+        {
+          "id": "area",
+          "text": [
+            "刚才相接，面积为零。现在重叠两格。",
+            "The touching edge covered nothing. One row covers two squares. "
+          ],
+          "at": [
+            0.21265323020982713,
+            0.23139284827029377
+          ],
+          "firstFrame": 106,
+          "until": [
+            0.4140160765466026,
+            0.40299127383392336
+          ]
+        },
+        {
+          "id": "enclosure",
+          "text": [
+            "每条规则按通孔计数。只有第二层失败，记一条。",
+            "Count once per rule and via. Only metal two fails, so count one. "
+          ],
+          "at": [
+            0.4140160765466026,
+            0.40299127383392336
+          ],
+          "firstFrame": 207,
+          "until": [
+            0.6567883308032473,
+            0.6147851841500528
+          ]
+        },
+        {
+          "id": "total",
+          "text": [
+            "再加宽度和间距，各一条，共三条。",
+            "Add one width error and one gap error. The total stays at three. "
+          ],
+          "at": [
+            0.6567883308032473,
+            0.6147851841500528
+          ],
+          "firstFrame": 328,
+          "until": [
+            0.8429646607984671,
+            0.7974970498726787
+          ]
+        },
+        {
+          "id": "boolean",
+          "text": [
+            "布尔命中另算，从一变零。",
+            "With overlap, the separate Boolean count drops from one to zero."
+          ],
+          "at": [
+            0.8429646607984671,
+            0.7974970498726787
+          ],
+          "firstFrame": 421,
+          "until": [
+            0.9798393145366943,
+            0.980435997764114
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9798393145366943,
+        0.980435997764114
+      ],
+      "captionStopFrame": 490
+    },
+    {
+      "cueId": "inside",
+      "sceneId": "inside",
+      "eventIds": [],
+      "startSample": 6036492,
+      "speechSamples": 265856,
+      "stopSample": 6312428,
+      "firstFrame": 6036,
+      "stopFrame": 6312,
+      "caption": "再下一格，覆盖从两格变成四格。刚才没盖全，留量无从计算。现在底边贴齐，量得零格，仍然失败。",
+      "recordedParts": [
+        {
+          "id": "move",
+          "caption": "再下一格，覆盖从两格变成四格。",
+          "offset": 0,
+          "speechSamples": 88741
+        },
+        {
+          "id": "before",
+          "caption": "刚才没盖全，留量无从计算。",
+          "offset": 88741,
+          "speechSamples": 79211
+        },
+        {
+          "id": "after",
+          "caption": "现在底边贴齐，量得零格，仍然失败。",
+          "offset": 167952,
+          "speechSamples": 97904
+        }
+      ],
+      "recordedStarts": {
+        "move": 0,
+        "before": 88741,
+        "after": 167952
+      },
+      "phrases": [
+        {
+          "id": "move",
+          "text": [
+            "再下一格，覆盖从两格变成四格。",
+            "Move down one unit. Coverage rises from two squares to four. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 1,
+          "until": [
+            0.3215999362170938,
+            0.3192136018262973
+          ]
+        },
+        {
+          "id": "before",
+          "text": [
+            "刚才没盖全，留量无从计算。",
+            "Before, the via stuck out. There was no margin to measure. "
+          ],
+          "at": [
+            0.3215999362170938,
+            0.3192136018262973
+          ],
+          "firstFrame": 90,
+          "until": [
+            0.6086628783486026,
+            0.6212272990561859
+          ]
+        },
+        {
+          "id": "after",
+          "text": [
+            "现在底边贴齐，量得零格，仍然失败。",
+            "Now the bottom edges meet. The margin is zero, still a failure."
+          ],
+          "at": [
+            0.6086628783486026,
+            0.6212272990561859
+          ],
+          "firstFrame": 169,
+          "until": [
+            0.9634697900962542,
+            0.9656547071450475
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9634697900962542,
+        0.9656547071450475
+      ],
+      "captionStopFrame": 267
+    },
+    {
+      "cueId": "zero",
+      "sceneId": "zero",
+      "eventIds": [],
+      "startSample": 6312428,
+      "speechSamples": 118726,
+      "stopSample": 6441234,
+      "firstFrame": 6312,
+      "stopFrame": 6441,
+      "caption": "四边平均留了两格半。平均值能看出底边贴齐吗？"
+    },
+    {
+      "cueId": "fit",
+      "sceneId": "fit",
+      "eventIds": [],
+      "startSample": 6441234,
+      "speechSamples": 227825,
+      "stopSample": 6679139,
+      "firstFrame": 6441,
+      "stopFrame": 6679,
+      "caption": "再下一格，覆盖仍是四格。底边从零增到一。顶边从二减到一。四边都达标，第二层通过。",
+      "recordedParts": [
+        {
+          "id": "move",
+          "caption": "再下一格，覆盖仍是四格。",
+          "offset": 0,
+          "speechSamples": 69374
+        },
+        {
+          "id": "bottom",
+          "caption": "底边从零增到一。",
+          "offset": 69374,
+          "speechSamples": 44333
+        },
+        {
+          "id": "top",
+          "caption": "顶边从二减到一。",
+          "offset": 113707,
+          "speechSamples": 45490
+        },
+        {
+          "id": "all",
+          "caption": "四边都达标，第二层通过。",
+          "offset": 159197,
+          "speechSamples": 68628
+        }
+      ],
+      "recordedStarts": {
+        "move": 0,
+        "bottom": 69374,
+        "top": 113707,
+        "all": 159197
+      },
+      "phrases": [
+        {
+          "id": "move",
+          "text": [
+            "再下一格，覆盖仍是四格。",
+            "Move down one more unit. All four squares stay covered. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 1,
+          "until": [
+            0.29160379142935205,
+            0.3195477033972142
+          ]
+        },
+        {
+          "id": "bottom",
+          "text": [
+            "底边从零增到一。",
+            "The bottom margin grows from zero to one. "
+          ],
+          "at": [
+            0.29160379142935205,
+            0.3195477033972142
+          ],
+          "firstFrame": 70,
+          "until": [
+            0.4779512830751771,
+            0.5500370388850719
+          ]
+        },
+        {
+          "id": "top",
+          "text": [
+            "顶边从二减到一。",
+            "The top drops from two to one. "
+          ],
+          "at": [
+            0.4779512830751771,
+            0.5500370388850719
+          ],
+          "firstFrame": 114,
+          "until": [
+            0.6691620604863285,
+            0.730875077244307
+          ]
+        },
+        {
+          "id": "all",
+          "text": [
+            "四边都达标，第二层通过。",
+            "All four sides now pass on metal two."
+          ],
+          "at": [
+            0.6691620604863285,
+            0.730875077244307
+          ],
+          "firstFrame": 160,
+          "until": [
+            0.9576301464870431,
+            0.9613106775621121
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9576301464870431,
+        0.9613106775621121
+      ],
+      "captionStopFrame": 229
+    },
+    {
+      "cueId": "room",
+      "sceneId": "room",
+      "eventIds": [],
+      "startSample": 6679139,
+      "speechSamples": 206369,
+      "stopSample": 6928708,
+      "firstFrame": 6679,
+      "stopFrame": 6929,
+      "caption": "现在固定通孔，反过来找紫色金属能放的位置。把通孔四周各扩一格，得到多大的方框？"
+    },
+    {
+      "cueId": "height",
+      "sceneId": "height",
+      "eventIds": [],
+      "startSample": 6928708,
+      "speechSamples": 212677,
+      "stopSample": 7151465,
+      "firstFrame": 6929,
+      "stopFrame": 7151,
+      "caption": "两格加上下各一格，扩成四格高。紫色金属正好也是四格高，所以它的底边只能放在 2。"
+    },
+    {
+      "cueId": "range",
+      "sceneId": "range",
+      "eventIds": [],
+      "startSample": 7151465,
+      "speechSamples": 254334,
+      "stopSample": 7415879,
+      "firstFrame": 7151,
+      "stopFrame": 7416,
+      "caption": "紫色金属宽十格。左边不能越过虚框左边，右边要够到虚框右边。算上芯片边界，左端可从 0 到 4。"
+    },
+    {
+      "cueId": "slide",
+      "sceneId": "slide",
+      "eventIds": [],
+      "startSample": 7415879,
+      "speechSamples": 210230,
+      "stopSample": 7676533,
+      "firstFrame": 7416,
+      "stopFrame": 7677,
+      "caption": "紫色右移一格，左边贴齐，第二层失败。紫色不动。把通孔右移三格，哪层会失败？",
+      "recordedParts": [
+        {
+          "id": "move",
+          "caption": "紫色右移一格，左边贴齐，第二层失败。",
+          "offset": 0,
+          "speechSamples": 102836
+        },
+        {
+          "id": "ask",
+          "caption": "紫色不动。把通孔右移三格，哪层会失败？",
+          "offset": 102836,
+          "speechSamples": 107394
+        }
+      ],
+      "recordedStarts": {
+        "move": 0,
+        "ask": 102836
+      },
+      "phrases": [
+        {
+          "id": "move",
+          "text": [
+            "紫色右移一格，左边贴齐，第二层失败。",
+            "Move purple right one unit. Its flush left edge fails metal two. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.3945306805190022,
+            0.41098843413307634
+          ]
+        },
+        {
+          "id": "ask",
+          "text": [
+            "紫色不动。把通孔右移三格，哪层会失败？",
+            "Shift only the via three units right. Which layer fails?"
+          ],
+          "at": [
+            0.3945306805190022,
+            0.41098843413307634
+          ],
+          "firstFrame": 103,
+          "until": [
+            0.8065481442832261,
+            0.7830367285119273
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.8065481442832261,
+        0.7830367285119273
+      ],
+      "captionStopFrame": 211
+    },
+    {
+      "cueId": "return",
+      "sceneId": "return",
+      "eventIds": [],
+      "startSample": 7676533,
+      "speechSamples": 374897,
+      "stopSample": 8061126,
+      "firstFrame": 7677,
+      "stopFrame": 8061,
+      "caption": "左端到六，第二层左边空出一格，两层都通过。左端到八，右端到十，刚好贴住第一层。和起点相比，仍是一条包围违规。失败的层换了。现在复原。",
+      "recordedParts": [
+        {
+          "id": "via6",
+          "caption": "左端到六，第二层左边空出一格，两层都通过。",
+          "offset": 0,
+          "speechSamples": 119128
+        },
+        {
+          "id": "via8",
+          "caption": "左端到八，右端到十，刚好贴住第一层。",
+          "offset": 119128,
+          "speechSamples": 105498
+        },
+        {
+          "id": "change",
+          "caption": "和起点相比，仍是一条包围违规。失败的层换了。",
+          "offset": 224626,
+          "speechSamples": 117247
+        },
+        {
+          "id": "restore",
+          "caption": "现在复原。",
+          "offset": 341873,
+          "speechSamples": 33024
+        }
+      ],
+      "recordedStarts": {
+        "via6": 0,
+        "via8": 119128,
+        "change": 224626,
+        "restore": 341873
+      },
+      "phrases": [
+        {
+          "id": "via6",
+          "text": [
+            "左端到六，第二层左边空出一格，两层都通过。",
+            "At six, the via clears the left edge of metal two by one. Both layers pass. "
+          ],
+          "at": [
+            0.0,
+            0.0
+          ],
+          "firstFrame": 0,
+          "until": [
+            0.3097508274981604,
+            0.3385644229018751
+          ]
+        },
+        {
+          "id": "via8",
+          "text": [
+            "左端到八，右端到十，刚好贴住第一层。",
+            "At eight, the right edge reaches ten. It meets the edge of metal one. "
+          ],
+          "at": [
+            0.3097508274981604,
+            0.3385644229018751
+          ],
+          "firstFrame": 119,
+          "until": [
+            0.5840615923846768,
+            0.623774007828145
+          ]
+        },
+        {
+          "id": "change",
+          "text": [
+            "和起点相比，仍是一条包围违规。失败的层换了。",
+            "Still one enclosure error, now on metal one instead of two. "
+          ],
+          "at": [
+            0.5840615923846768,
+            0.623774007828145
+          ],
+          "firstFrame": 225,
+          "until": [
+            0.8889215352333506,
+            0.8871461405425086
+          ]
+        },
+        {
+          "id": "restore",
+          "text": [
+            "现在复原。",
+            "Restore the layout."
+          ],
+          "at": [
+            0.8889215352333506,
+            0.8871461405425086
+          ],
+          "firstFrame": 342,
+          "until": [
+            0.9747889327158841,
+            0.972419442927362
+          ]
+        }
+      ],
+      "speechEnd": [
+        0.9747889327158841,
+        0.972419442927362
+      ],
+      "captionStopFrame": 375
+    },
+    {
+      "cueId": "transfer",
+      "sceneId": "transfer",
+      "eventIds": [],
+      "startSample": 8061126,
+      "speechSamples": 263638,
+      "stopSample": 8334844,
+      "firstFrame": 8061,
+      "stopFrame": 8335,
+      "caption": "紫色金属右移两格，盖住右边一列。一乘二，重叠两格，布尔不命中。通孔还有一半在外面，第二层包围失败。"
+    },
+    {
+      "cueId": "bounds",
+      "sceneId": "bounds",
+      "eventIds": [],
+      "startSample": 8334844,
+      "speechSamples": 249300,
+      "stopSample": 8594224,
+      "firstFrame": 8335,
+      "stopFrame": 8594,
+      "caption": "向左移两格，两层都通过了。本例要求每层都有一块矩形，四边各留至少一格。去实验里找另一组解吧。"
+    },
+    {
+      "cueId": "verdict",
+      "sceneId": "verdict",
+      "eventIds": [],
+      "startSample": 8594224,
+      "speechSamples": 221498,
+      "stopSample": 8825802,
+      "firstFrame": 8594,
+      "stopFrame": 8826,
+      "caption": "两层包围都通过，仍有两条单层违规。换一个通孔位置，你能分别预测重叠、包含和留量吗？"
+    }
+  ],
+  "sections": [
+    {
+      "title": "读懂规则表",
+      "firstId": "via",
+      "startSample": 0,
+      "firstFrame": 0
+    },
+    {
+      "title": "逐层量四边",
+      "firstId": "loop",
+      "startSample": 1485023,
+      "firstFrame": 1485
+    },
+    {
+      "title": "识别布尔命中",
+      "firstId": "mask",
+      "startSample": 2823403,
+      "firstFrame": 2823
+    },
+    {
+      "title": "分清三种统计",
+      "firstId": "separate",
+      "startSample": 4038265,
+      "firstFrame": 4038
+    },
+    {
+      "title": "向下试移一格",
+      "firstId": "touch",
+      "startSample": 4959113,
+      "firstFrame": 4959
+    },
+    {
+      "title": "推导可行范围",
+      "firstId": "room",
+      "startSample": 6679139,
+      "firstFrame": 6679
+    }
+  ]
+}
