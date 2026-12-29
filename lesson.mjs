@@ -211,6 +211,30 @@ function trialPlate(view){
  move(c,x,x===c.x0&&y===c.y0?y+(c.y1===view.chip.y1?-1:1):y);
  return c;
 }
+// Predict exactly the same counterfactual as the following explanation.
+// The horizontal clamp always leaves a margin on each side. A plate that
+// already passes tests a flush edge instead, including at the chip ceiling.
+function platePrediction(view){
+ const {v,m,rule}=coverPair(view,'fit')[1];
+ const [left,right,bottom,top]=rule.margins,limit=rule.limit;
+ const coords=m.x0+', '+m.y0;
+ const pair=v.y0+' − '+m.y0+' = '+bottom,other=m.y1+' − '+v.y1+' = '+top;
+ const correct=bottom<limit?0:top<limit?1:2;
+ return {
+  text:['实线不动。把紫色金属试放到白色虚框，左下角在 '+coords+'。哪一边会少于一格？',
+    'Keep the solid shapes in place. Try the white outline with its lower left corner at '+coords+'. Which margin falls below one?'],
+  quiz:{
+   live:true,
+   ask:['只看虚框 C′ 对 V 的包围。哪边不足一格？','For the dashed C′ around V, which margin is below one?'],
+   choices:[['下边','Bottom'],['上边','Top'],['四边都够','All four meet the rule']],
+   correct,
+   note:['下边 '+pair+'，上边 '+other+'。左右分别为 '+left+' 和 '+right+'。'+
+    ['下边贴齐，包围失败。','上边贴齐，包围失败。','四边都至少一格，包围通过。'][correct],
+    'Bottom '+pair+', top '+other+'. Left and right are '+left+' and '+right+'. '+
+    ['The bottom is flush, so enclosure fails.','The top is flush, so enclosure fails.','Every margin is at least one, so enclosure passes.'][correct]]
+  }
+ };
+}
 function coverPair(view,id,source){
  const trial=view.edited&&id==='fit';
  const before=trial?view:!view.edited?labSnapshot(source,id,0):
@@ -545,6 +569,9 @@ export function cues(s){
   add('zero','平均值有用吗？','Can we use an average?',c.margins?[
    '最小留量是 '+Math.min(...c.margins)+' 格。即使平均值超过一，也不能省去这个最小值检查。',
    'The smallest margin is '+Math.min(...c.margins)+'. Even a large average cannot replace this test.']:proof(c));
+  const prediction=platePrediction(state);
+  add('fitPredict','先量虚框的四边','Measure the dashed outline',prediction.text,1900);
+  q.at(-1).quiz=prediction.quiz;
   narrated('fit','试移紫色金属','Try moving C alone',coverBeats(state,'fit'));
  }
  section=5;
@@ -801,6 +828,28 @@ function guide(view,res,id,t,focus){
    }
   }
   if(focus.id==='boolean')svg+=box(v,gold);
+ }else if(id==='fitPredict'){
+  svg+=fitGuide(view,{id:'move'},res.enclosure[1].limit);
+ }else if(id==='zero'&&!view.edited){
+  const x=X(v.x0+1),y=Y(v.y0+1),bottom=Y(v.y0);
+  // Pair the two horizontal distances, then the two vertical ones.
+  // A coincident pair of edges gets a marker, never a fake length.
+  const arms=[[X(v.x0),y,X(c.x0),y],[X(v.x1),y,X(c.x1),y],[x,bottom,x,Y(c.y0)],[x,Y(v.y1),x,Y(c.y1)]];
+  arms.forEach((arm,i)=>{
+   const u=ease((t-(i<2?0:.16))*7);
+   if(!u)return;
+   const n=res.enclosure[1].margins[i];
+   const col=n===0&&t>=.64?bad:i<2?aqua:gold;
+   if(n)svg+=ruler(...arm,col,u);
+   else svg+=pin(x,bottom,6*u,col);
+  });
+  if(t>=.42){
+   const end=X(c.x1-2),cy=Y(v.y0),labelY=Y(c.y0-1.7);
+   svg+=line(X(v.x0),cy,X(v.x1),cy,t>=.64?bad:gold,5);
+   svg+=line(X(v.x1),cy,end,labelY,white,2,'stroke-dasharray="6 4"');
+   svg+=rect(end,labelY-20,90,40,'#0b2230','stroke="'+(t>=.64?bad:gold)+'"')+
+    txt(end+45,labelY,t>=.64?v.y0+' − '+c.y0+' = '+(v.y0-c.y0):'?',t>=.64?bad:gold,19);
+  }
  }else if(id==='fit'){
   svg+=fitGuide(view,focus,res.enclosure[1].limit);
  }else if(id==='inside'&&!view.edited){
@@ -877,11 +926,11 @@ function left(view,s,id,t,L,result,focus){
  }
  const showC=s.edited||!['via','coords'].includes(id),full=showC;
  const a=find(view,'A'),c=find(view,'C'),v=find(view,'V'),m1=['via','coords','loop','candidates','sidesX','sidesY','margin','weakest','width','gap'].includes(id);
- const tags=id!=='fit';
+ const tags=id!=='fit'&&id!=='fitPredict'&&(id!=='zero'||view.edited);
  svg+=metal(a,m1,1,tags);
  if(full)svg+=metal(find(view,'B'),false,1,tags)+metal(find(view,'D'),false,1,tags);
  if(showC)svg+=metal(c,!m1,id==='second'&&!s.edited?.18+.82*ease(3*t):1,tags);
- if(['via','margin','inside','zero','verdict','room','range','height','bounds'].includes(id)){
+ if(['via','margin','inside','verdict','room','range','height','bounds'].includes(id)||id==='zero'&&view.edited){
   const pad=20*ease(.16+t*2.3);
   svg+=rect(X(v.x0)-pad,Y(v.y1)-pad,40+2*pad,40+2*pad,'none','stroke="'+gold+'" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"');
  }
@@ -905,7 +954,7 @@ function left(view,s,id,t,L,result,focus){
  svg+=metal(v,true,1,showTag)+guide(view,result,id,t,focus);
  const calc=snap(view),v1=find(calc,'V');
  // Keep an edited via accessible even when it moves into the legend area.
- const tagY=id==='fit'&&view.edited?fitTagY(calc):v.y1>13?279:30;
+ const tagY=(id==='fit'||id==='fitPredict')&&view.edited?fitTagY(calc):v.y1>13?279:30;
  let cap=rect(44,tagY,175,35,'#0b2230')+txt(131,tagY+17,'V  ('+v1.x0+', '+v1.y0+')',gold,19);
  if(showC)cap+=rect(228,tagY,175,35,'#0b2230')+txt(316,tagY+17,'C  ('+find(calc,'C').x0+', '+find(calc,'C').y0+')',violet,19);
  svg+=group(cap,'pointer-events="none"');
@@ -1228,6 +1277,34 @@ function panel(view,res,id,t,L,source,fact,focus){
   }
   if(show)svg+=spoken(chip(373,'M2   '+pair.map(p=>stage(p.rule)).join('   →   '),pair[1].rule.fail?bad:aqua));
   else if(k==='before'&&!pair[0].rule.margins)svg+=mid(373,T('—  表示无法测量','—  No valid measurement'),gold,20);
+ }else if(id==='fitPredict'){
+  const ghost=trialPlate(view);
+  svg+=title(T('实线不动 · 试放 C′','Keep C still · try C′'));
+  svg+=mid(91,T('每边至少 1 格','Each margin must reach 1'),soft,20);
+  const headers=T(['左','右','下','上'],['Left','Right','Bottom','Top']);
+  headers.forEach((name,k)=>svg+=txt(639+80*k,136,name,soft,18));
+  for(const [j,r] of [v,ghost].entries()){
+   const y=176+51*j,col=j?white:gold;
+   svg+=rect(560,y-22,367,44,'#102d40')+txt(584,y,j?'C′':'V',col,22);
+   [r.x0,r.x1,r.y0,r.y1].forEach((n,k)=>svg+=txt(639+80*k,y,n,col,23));
+  }
+  svg+=mid(280,T('留量看同一边的坐标差','Subtract on the same side'),soft,19);
+  svg+=row(326,T('下边','Bottom'),v.y0+' − '+ghost.y0+' = ?',gold);
+  svg+=row(377,T('上边','Top'),ghost.y1+' − '+v.y1+' = ?',gold);
+ }else if(id==='zero'&&!view.edited){
+  // For this fixed-size pair, moving C while keeping V contained changes
+  // the split of the free space but cannot change its sum or mean.
+  const [l,r,bottom,top]=c.margins,total=l+r+bottom+top;
+  svg+=title(T('平均值能保证每边达标吗？','Is the mean enough?'));
+  svg+=row(108,T('左边 + 右边','Left + right'),l+' + '+r+' = '+(l+r),aqua,t<.16);
+  svg+=row(160,T('下边 + 上边','Bottom + top'),bottom+' + '+top+' = '+(bottom+top),gold,t>=.16&&t<.32);
+  svg+=row(212,T('平均','Mean'),'('+(l+r)+' + '+(bottom+top)+') ÷ 4 = '+total/4,white,t>=.32&&t<.5);
+  svg+=line(562,250,926,250,'#477181',1.5);
+  svg+=mid(286,T('规则看最小值 · 每边 ≥ 1','Use the minimum · each ≥ 1'),soft,20);
+  const proof=t>=.64;
+  svg+=mid(329,'min('+c.margins.join(', ')+') = '+(proof?Math.min(...c.margins):'?'),proof?bad:gold,24);
+  svg+=proof?chip(380,T('下边贴齐 · 包围失败','Flush bottom · fails'),bad):
+   mid(380,T('哪一边没有留量？','Which edge is flush?'),gold,21);
  }else if(id==='zero'&&c.margins){
   svg+=title(T('平均值掩盖短边','The average can mislead'));
   const list=c.margins;
