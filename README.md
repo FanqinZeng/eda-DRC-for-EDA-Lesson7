@@ -19,6 +19,12 @@
 
 </details>
 
+## 覆盖面积没变，包围结果会变吗？
+
+原例第 31 步「盖住的面积没变」里，通孔和紫色金属的重叠面积一直是 4。先暂停，猜一猜紫色金属下移一格后，哪一边的留量会减少。跟着标尺读两条底边的纵坐标，再读两条顶边的纵坐标。两次减法的顺序为什么相反？
+
+自己改过版图后，白色虚框 C′ 表示假设位置。点「进阶实验」，看画板上方带入的 V 和 C 左下角坐标。实验从实线位置开始。移动两块图形，核对下方的改动清单，点「用当前结果续讲」听新的覆盖面积和检查结果。撤销可回到进入实验前的版图。
+
 用「跳到预测题」重做任一题，用「撤销」回到上一次版图。点 **English** 切换语言，点 **CC** 显示双语字幕。
 
 教材来自 Yongfu Li 的 [EDA Learning · Multi-layer rule deck](https://github.com/yongfu-li/eda-learning/tree/003bcd49e3794e6cfd2680181cdbd347d673ad07/courses/learn_drc/module03-01-multi-layer-deck)，原教材采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。FanqinZeng 改编互动演示与讲解。

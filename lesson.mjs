@@ -599,14 +599,14 @@ function metal(r,hot,alpha=1,showTag=true){
  const c=r.layer==='M1'?aqua:r.id==='C'?violet:gold;
  let body=rect(0,0,w,h,c,'fill-opacity="'+(r.id==='V'?.94:hot?.4:.2)+'" stroke="'+c+'" stroke-width="'+(hot?3:2)+'"',4);
  if(r.id==='C')for(let i=12;i<w;i+=12)body+=line(i,4,i,h-4,c,1.5,'opacity=".55"');
- if(r.id==='V'){if(showTag)body+=txt(w/2,h/2,'V',ink,24)}
- else if(r.id==='A'){
+ if(showTag&&r.id==='V')body+=txt(w/2,h/2,'V',ink,24);
+ else if(showTag&&r.id==='A'){
   body+=txt(20,27,'A',white,21)+txt(20,54,'M1',c,16);
- }else if(r.id==='C'&&r.y1<=8){
+ }else if(showTag&&r.id==='C'&&r.y1<=8){
   // Keep the layer tag out of the overlaid M1 shapes and measurement lines.
   body+=rect(w-94,-31,90,29,'#342f57','pointer-events="none"')+
     txt(w-49,-17,'C · M2',violet,17);
- }else{
+ }else if(showTag){
   if(w>88)body+=txt(w-31,19,r.layer,c,18);
   body+=txt(w/2,r.id==='C'?20:h/2,r.id,white,w>25?22:18);
  }
@@ -662,6 +662,55 @@ function reportRows(res,focus){
  if(focus.id!=='via')return [];
  const [a,c]=res.enclosure;
  return a.fail===c.fail?[2,3]:[a.fail?2:3];
+}
+// A solid plate belongs to the current board. Its dashed alternative is
+// derived separately and never becomes a drag target or an experiment input.
+function fitMeasure(view,focus){
+ const v=find(view,'V'),c=view.edited?trialPlate(view):find(view,'C');
+ const bottom=focus.id==='bottom',edge=bottom?'y0':'y1';
+ const high=bottom?v[edge]:c[edge],low=bottom?c[edge]:v[edge];
+ return {v,c,bottom,high,low,plate:view.edited?'C′':'C'};
+}
+// Leave both the actual and the trial plate visible at opposite ends of
+// the board. Keep a single legend position through the entire trial.
+function fitTagY(view){
+ const c=find(view,'C'),trial=trialPlate(view);
+ const [a,b]=[[Y(c.y1)-3,Y(c.y0)+3],[Y(trial.y1)-22,Y(trial.y0)+22]].sort((a,b)=>a[0]-b[0]);
+ const gaps=[[23,a[0]],[a[1],b[0]],[Math.max(a[1],b[1]),337]];
+ const [top,bottom]=gaps.find(([u,v])=>v-u>=50)??gaps.sort((u,v)=>v[1]-v[0]-u[1]+u[0])[0];
+ return Math.round(top+Math.min(7,(bottom-top-35)/2));
+}
+function fitGuide(view,focus,limit){
+ const {v,c,bottom,high,low,plate}=fitMeasure(snap(view),focus);
+ let result='';
+ if(view.edited){
+  const outline=stroke=>rect(X(c.x0),Y(c.y1),20*(c.x1-c.x0),20*(c.y1-c.y0),'none',
+   'stroke-dasharray="9 5" '+stroke,2);
+  result+=group(outline('stroke="'+ink+'" stroke-width="5"')+outline('stroke="'+white+'" stroke-width="3"'),'data-trial="C"');
+ }
+ if(!bottom&&focus.id!=='top')return result;
+ // Read the two y coordinates from the same side as the subtraction.
+ // Leaders fan out at a flush edge, where both numbers must remain legible.
+ const right=c.x0<=7,side=right?1:-1,edge=X(right?v.x1:v.x0);
+ const end=X(right?c.x1:c.x0)+side*16,elbow=end-side*25;
+ const center=clamp((Y(high)+Y(low))/2,58,302);
+ const y=bottom?Y(v.y0):Y(v.y1),z=bottom?Y(c.y0):Y(c.y1);
+ const col=high-low>=limit?aqua:bad;
+ let mark='';
+ for(const [j,n] of [high,low].entries()){
+  const via=(j===0)===bottom,color=via?gold:view.edited?white:violet;
+  const label=via?'V':plate,tag=center+(j?16:-16),cy=Y(n);
+  const path='M'+edge+' '+cy+'H'+elbow+'L'+end+' '+tag;
+  mark+='<path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="5"/>'+
+   '<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>'+
+   rect(end+(right?0:-88),tag-15,88,30,'#0b2230','stroke="'+color+'"',5)+
+   txt(end+side*44,tag,label+'  y='+n,color,19);
+ }
+ const x=X(v.x0+1);
+ mark+=line(X(v.x0),y,X(v.x1),y,gold,3)+line(X(v.x0)-6,z,X(v.x1)+6,z,col,4);
+ if(y===z)mark+=pin(x,z,6,col);
+ else mark+=ruler(x,y,x,z,col,ease(focus.p*2));
+ return result+group(mark,'data-edge="'+focus.id+'"');
 }
 function guide(view,res,id,t,focus){
  const v=find(view,'V'),c=find(view,'C'),a=res.enclosure[0];
@@ -752,7 +801,9 @@ function guide(view,res,id,t,focus){
    }
   }
   if(focus.id==='boolean')svg+=box(v,gold);
- }else if((id==='inside'||id==='fit')&&!view.edited){
+ }else if(id==='fit'){
+  svg+=fitGuide(view,focus,res.enclosure[1].limit);
+ }else if(id==='inside'&&!view.edited){
   const rule=res.enclosure[1];
   if(['bottom','top','after','all'].includes(focus.id)){
    const edge=focus.id==='top'||focus.id==='all'?'y1':'y0',x=X(v.x0+1);
@@ -826,19 +877,15 @@ function left(view,s,id,t,L,result,focus){
  }
  const showC=s.edited||!['via','coords'].includes(id),full=showC;
  const a=find(view,'A'),c=find(view,'C'),v=find(view,'V'),m1=['via','coords','loop','candidates','sidesX','sidesY','margin','weakest','width','gap'].includes(id);
- if(id==='fit'&&view.edited){
-  const q=trialPlate(snap(view));
-  svg+=rect(X(q.x0),Y(q.y1),20*(q.x1-q.x0),20*(q.y1-q.y0),'none',
-   'pointer-events="none" stroke="'+white+'" stroke-width="3" stroke-dasharray="8 5" opacity="'+(.35+.65*ease(t*4))+'"',2);
- }
- svg+=metal(a,m1);
- if(full)svg+=metal(find(view,'B'),false)+metal(find(view,'D'),false);
- if(showC)svg+=metal(c,!m1,id==='second'&&!s.edited?.18+.82*ease(3*t):1);
- if(['via','margin','fit','inside','zero','verdict','room','range','height','bounds'].includes(id)){
+ const tags=id!=='fit';
+ svg+=metal(a,m1,1,tags);
+ if(full)svg+=metal(find(view,'B'),false,1,tags)+metal(find(view,'D'),false,1,tags);
+ if(showC)svg+=metal(c,!m1,id==='second'&&!s.edited?.18+.82*ease(3*t):1,tags);
+ if(['via','margin','inside','zero','verdict','room','range','height','bounds'].includes(id)){
   const pad=20*ease(.16+t*2.3);
   svg+=rect(X(v.x0)-pad,Y(v.y1)-pad,40+2*pad,40+2*pad,'none','stroke="'+gold+'" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"');
  }
- const isMetric=['touch','partial','inside','fit','second','boolean'].includes(id);
+ const isMetric=['touch','partial','inside','second','boolean'].includes(id);
  if(isMetric){
   svg+=line(X(0),Y(c.y0),X(24),Y(c.y0),violet,2,'stroke-dasharray="6 5" pointer-events="none"')+
    line(X(0),Y(v.y1),X(24),Y(v.y1),gold,2,'stroke-dasharray="6 5" pointer-events="none"');
@@ -858,7 +905,7 @@ function left(view,s,id,t,L,result,focus){
  svg+=metal(v,true,1,showTag)+guide(view,result,id,t,focus);
  const calc=snap(view),v1=find(calc,'V');
  // Keep an edited via accessible even when it moves into the legend area.
- const tagY=v.y1>13?279:30;
+ const tagY=id==='fit'&&view.edited?fitTagY(calc):v.y1>13?279:30;
  let cap=rect(44,tagY,175,35,'#0b2230')+txt(131,tagY+17,'V  ('+v1.x0+', '+v1.y0+')',gold,19);
  if(showC)cap+=rect(228,tagY,175,35,'#0b2230')+txt(316,tagY+17,'C  ('+find(calc,'C').x0+', '+find(calc,'C').y0+')',violet,19);
  svg+=group(cap,'pointer-events="none"');
@@ -1145,6 +1192,7 @@ function panel(view,res,id,t,L,source,fact,focus){
    if(r.margins&&(view.edited||sides||!i||show)){
     const edges=[[x-36,116,x-36,188],[x+36,116,x+36,188],[x-36,188,x+36,188],[x-36,116,x+36,116]];
     r.margins.forEach((n,j)=>{
+     if(trial&&i&&j>=2&&focus.step<=j-2)return;
      if(n<r.limit)inset+=line(...edges[j],bad,6);
      else if(bottom&&j===2||top&&j===3)inset+=line(...edges[j],aqua,5);
     });
@@ -1154,7 +1202,7 @@ function panel(view,res,id,t,L,source,fact,focus){
    if(k==='move'||k==='before'&&!i)spokenRow+=count;else svg+=count;
    for(let j=0;j<2;j++){
     const n=sides?r.margins?.[2+j]:j?low:!!r.container;
-    const hidden=!view.edited&&i&&(sides?focus.step<=j:!show);
+    const hidden=i&&(sides?focus.step<=j:!view.edited&&!show);
     const val=hidden?'?':n==null?'—':typeof n==='boolean'?yes(n):n;
     const hot=(j===0?bottom:top)||k==='before'&&!i;
     const value=txt(x,262+48*j,val,hidden||n==null?soft:+n>=r.limit?aqua:bad,22);
@@ -1165,6 +1213,19 @@ function panel(view,res,id,t,L,source,fact,focus){
   if(spokenRow)svg+=spoken(spokenRow);
   svg+=ruler(706,152,780,152,soft,k==='move'?ease(focus.p*1.6):1);
   const stage=r=>!r.fail?T('达标','Pass'):r.container?T('贴边','Flush'):r.overlap?T('没盖全','Partial'):T('未覆盖','No area');
+  if(bottom||top){
+   const {high,low,plate}=fitMeasure(view,focus);
+   const limit=pair[1].rule.limit,n=high-low;
+   const terms=bottom?'V − '+plate:plate+' − V';
+   const inequality=n<limit?' &lt; ':' ≥ ';
+   svg+=group(rect(560,346,367,54,ink)+txt(577,373,terms,white,22,'start')+
+    txt(908,373,high+' − '+low+' = '+n+inequality+limit,n<limit?bad:aqua,23,'end'),'data-margin="'+k+'"');
+  }else if(sides&&!trial&&!show){
+   svg+=mid(373,T('哪一边的留量变小了？','Which margin shrinks?'),gold,22);
+  }else if(trial&&!show){
+   svg+=line(568,373,606,373,violet,4)+txt(619,373,T('C 实际','C now'),violet,20,'start')+
+    line(741,373,779,373,white,3,'stroke-dasharray="7 4"')+txt(792,373,T('C′ 试算','C′ trial'),white,20,'start');
+  }
   if(show)svg+=spoken(chip(373,'M2   '+pair.map(p=>stage(p.rule)).join('   →   '),pair[1].rule.fail?bad:aqua));
   else if(k==='before'&&!pair[0].rule.margins)svg+=mid(373,T('—  表示无法测量','—  No valid measurement'),gold,20);
  }else if(id==='zero'&&c.margins){
